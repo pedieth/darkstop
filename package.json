@@ -34,7 +34,7 @@
     "clean": "rimraf ./artifacts ./cache ./coverage ./dist ./ignition/deployments ./*.tsbuildinfo ./frontend/dist",
     "compile": "hardhat build",
     "deploy:localhost": "hardhat ignition deploy --network localhost ignition/modules/DarkstopLocal.ts",
-    "lint": "npm run lint:ts && npm run prettier:check",
+    "lint": "npm run build:ts && npm run lint:ts && npm run prettier:check",
     "lint:ts": "eslint .",
     "prettier:check": "prettier --check \"**/*.{js,json,md,ts,yml}\"",
     "prettier:write": "prettier --write \"**/*.{js,json,md,ts,yml}\"",
