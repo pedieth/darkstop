@@ -1,0 +1,203 @@
+# Slither 0.11.6 on Darkstop (dependencies + mocks filtered)
+# Command: npx hardhat build && slither . --hardhat-ignore-compile --filter-paths "node_modules|mocks"
+#
+# Triage (no finding judged exploitable):
+# - reentrancy-no-eth / reentrancy-benign / reentrancy-balance / reentrancy-events:
+#     the "external calls" are the Zama FHE library (calls into the protocol's executor/ACL contracts) and the
+#     immutable cBase/cQuote wrappers and router. Every state-changing entry point is `nonReentrant`
+#     (ReentrancyGuardTransient); executeSwap is self-call-only and runs inside settleEpoch's lock. The
+#     balance-before/after in executeSwap is the intended defence against a router that misreports amounts.
+# - unused-return: FHE.allow/allowThis/allowTransient return the handle; wrap()/confidentialTransfer() return
+#     values are not needed because Darkstop always holds >= the amount it moves (sum of order sizes).
+# - timestamp: oracle staleness and epoch pacing intentionally use block.timestamp.
+#
+# Re-run 2026-12-17 after the k-jitter change: 33 results (was 31). The 2 new ones are the same classes as below
+# (FHE library calls in startEpoch counted as external calls; unused return of FHE.allowThis on k_eff).
+#
+INFO:Detectors:
+Detector: reentrancy-balance
+Reentrancy in Darkstop.executeSwap(uint256,uint256) (contracts/Darkstop.sol#440-452):
+	External call allowing reentrancy:
+	- router.swapExactTokensForTokens(amountIn,minOut,path,address(this),block.timestamp) (contracts/Darkstop.sol#447)
+	Balance read before the call:
+	- before = quote.balanceOf(address(this)) (contracts/Darkstop.sol#445)
+	Possible stale balance used after the call in a condition:
+	- out < minOut (contracts/Darkstop.sol#450)
+		- stale variable `out`
+	- out / _quoteRate + cQuote.inferredTotalSupply() > cQuote.maxTotalSupply() (contracts/Darkstop.sol#451)
+		- stale variable `out`
+Reference: https://github.com/crytic/slither/wiki/Detector-Documentation#reentrancy-vulnerabilities
+INFO:Detectors:
+Detector: reentrancy-no-eth
+Reentrancy in Darkstop.placeOrder(externalEuint64,externalEuint64,externalEbool,bytes) (contracts/Darkstop.sol#230-261):
+	External calls:
+	- requested = FHE.fromExternal(encAmount,inputProof) (contracts/Darkstop.sol#238)
+	- trigger = FHE.fromExternal(encTrigger,inputProof) (contracts/Darkstop.sol#239)
+	- isStop = FHE.fromExternal(encIsStop,inputProof) (contracts/Darkstop.sol#240)
+	- FHE.allowTransient(requested,address(cBase)) (contracts/Darkstop.sol#242)
+	- moved = cBase.confidentialTransferFrom(msg.sender,address(this),requested) (contracts/Darkstop.sol#243)
+	State variables written after the call(s):
+	- _activeIds.push(orderId) (contracts/Darkstop.sol#253)
+	Darkstop._activeIds (contracts/Darkstop.sol#98) can be used in cross function reentrancies:
+	- Darkstop.activeOrderCount() (contracts/Darkstop.sol#507-509)
+	- Darkstop.activeOrderIdAt(uint256) (contracts/Darkstop.sol#511-513)
+Reentrancy in Darkstop.processOrders(uint32) (contracts/Darkstop.sol#326-356):
+	External calls:
+	- zero64 = FHE.asEuint64(0) (contracts/Darkstop.sol#332)
+	- zero32 = FHE.asEuint32(0) (contracts/Darkstop.sol#333)
+	- one32 = FHE.asEuint32(1) (contracts/Darkstop.sol#334)
+	- hit = FHE.select(o.isStop,FHE.ge(o.trigger,price),FHE.le(o.trigger,price)) (contracts/Darkstop.sol#341)
+	- p = FHE.select(hit,o.amount,zero64) (contracts/Darkstop.sol#342)
+	- FHE.allowThis(p) (contracts/Darkstop.sol#343)
+	- agg = FHE.add(agg,p) (contracts/Darkstop.sol#345)
+	- counted = FHE.and(hit,FHE.ge(o.amount,minSize)) (contracts/Darkstop.sol#346)
+	- cnt = FHE.add(cnt,FHE.select(counted,one32,zero32)) (contracts/Darkstop.sol#347)
+	State variables written after the call(s):
+	- o.pending = p (contracts/Darkstop.sol#344)
+	Darkstop._orders (contracts/Darkstop.sol#97) can be used in cross function reentrancies:
+	- Darkstop.getOrder(uint256) (contracts/Darkstop.sol#489-496)
+Reentrancy in Darkstop.processOrders(uint32) (contracts/Darkstop.sol#326-356):
+	External calls:
+	- zero64 = FHE.asEuint64(0) (contracts/Darkstop.sol#332)
+	- zero32 = FHE.asEuint32(0) (contracts/Darkstop.sol#333)
+	- one32 = FHE.asEuint32(1) (contracts/Darkstop.sol#334)
+	- hit = FHE.select(o.isStop,FHE.ge(o.trigger,price),FHE.le(o.trigger,price)) (contracts/Darkstop.sol#341)
+	- p = FHE.select(hit,o.amount,zero64) (contracts/Darkstop.sol#342)
+	- FHE.allowThis(p) (contracts/Darkstop.sol#343)
+	- agg = FHE.add(agg,p) (contracts/Darkstop.sol#345)
+	- counted = FHE.and(hit,FHE.ge(o.amount,minSize)) (contracts/Darkstop.sol#346)
+	- cnt = FHE.add(cnt,FHE.select(counted,one32,zero32)) (contracts/Darkstop.sol#347)
+	- FHE.allowThis(agg) (contracts/Darkstop.sol#349)
+	- FHE.allowThis(cnt) (contracts/Darkstop.sol#350)
+	State variables written after the call(s):
+	- cursor = end (contracts/Darkstop.sol#353)
+	Darkstop.cursor (contracts/Darkstop.sol#108) can be used in cross function reentrancies:
+	- Darkstop.cursor (contracts/Darkstop.sol#108)
+Reentrancy in Darkstop.settleEpoch(uint64,bytes) (contracts/Darkstop.sol#374-434):
+	External calls:
+	- FHE.checkSignatures(handles,abi.encode(executed),decryptionProof) (contracts/Darkstop.sol#381)
+	- cBase.finalizeUnwrap(unwrapRequestId,executed,decryptionProof) (contracts/Darkstop.sol#384)
+	State variables written after the call(s):
+	- phase = Phase.Idle (contracts/Darkstop.sol#389)
+	Darkstop.phase (contracts/Darkstop.sol#103) can be used in cross function reentrancies:
+	- Darkstop.inPhase(Darkstop.Phase) (contracts/Darkstop.sol#153-156)
+	- Darkstop.phase (contracts/Darkstop.sol#103)
+Reentrancy in Darkstop.settleEpoch(uint64,bytes) (contracts/Darkstop.sol#374-434):
+	External calls:
+	- FHE.checkSignatures(handles,abi.encode(executed),decryptionProof) (contracts/Darkstop.sol#381)
+	- cBase.finalizeUnwrap(unwrapRequestId,executed,decryptionProof) (contracts/Darkstop.sol#384)
+	- o = this.executeSwap(uint256(sold) * _baseRate,_minOut(uint256(sold) * _baseRate)) (contracts/Darkstop.sol#400-405)
+	- cBase.wrap(address(this),raw) (contracts/Darkstop.sol#412)
+	- cQuote.wrap(address(this),out) (contracts/Darkstop.sol#419)
+	State variables written after the call(s):
+	- phase = Phase.Idle (contracts/Darkstop.sol#425)
+	Darkstop.phase (contracts/Darkstop.sol#103) can be used in cross function reentrancies:
+	- Darkstop.inPhase(Darkstop.Phase) (contracts/Darkstop.sol#153-156)
+	- Darkstop.phase (contracts/Darkstop.sol#103)
+	- phase = Phase.Distributing (contracts/Darkstop.sol#433)
+	Darkstop.phase (contracts/Darkstop.sol#103) can be used in cross function reentrancies:
+	- Darkstop.inPhase(Darkstop.Phase) (contracts/Darkstop.sol#153-156)
+	- Darkstop.phase (contracts/Darkstop.sol#103)
+Reentrancy in Darkstop.startEpoch() (contracts/Darkstop.sol#293-320):
+	External calls:
+	- _epochAggregate = FHE.asEuint64(0) (contracts/Darkstop.sol#306)
+	- _epochCount = FHE.asEuint32(0) (contracts/Darkstop.sol#307)
+	- FHE.allowThis(_epochAggregate) (contracts/Darkstop.sol#308)
+	- FHE.allowThis(_epochCount) (contracts/Darkstop.sol#309)
+	- kEff = FHE.asEuint32(params.minBatchOrders) (contracts/Darkstop.sol#313)
+	- kEff = FHE.add(kEff,FHE.randEuint32(params.kJitter)) (contracts/Darkstop.sol#314)
+	- FHE.allowThis(kEff) (contracts/Darkstop.sol#315)
+	State variables written after the call(s):
+	- phase = Phase.Accumulating (contracts/Darkstop.sol#318)
+	Darkstop.phase (contracts/Darkstop.sol#103) can be used in cross function reentrancies:
+	- Darkstop.inPhase(Darkstop.Phase) (contracts/Darkstop.sol#153-156)
+	- Darkstop.phase (contracts/Darkstop.sol#103)
+Reference: https://github.com/crytic/slither/wiki/Detector-Documentation#reentrancy-vulnerabilities-2
+INFO:Detectors:
+Detector: unused-return
+Darkstop.placeOrder(externalEuint64,externalEuint64,externalEbool,bytes) (contracts/Darkstop.sol#230-261) ignores return value by FHE.allowTransient(requested,address(cBase)) (contracts/Darkstop.sol#242)
+Darkstop.placeOrder(externalEuint64,externalEuint64,externalEbool,bytes) (contracts/Darkstop.sol#230-261) ignores return value by FHE.allowThis(isStop) (contracts/Darkstop.sol#257)
+Darkstop.placeOrder(externalEuint64,externalEuint64,externalEbool,bytes) (contracts/Darkstop.sol#230-261) ignores return value by FHE.allow(isStop,msg.sender) (contracts/Darkstop.sol#258)
+Darkstop.cancelOrder(uint256) (contracts/Darkstop.sol#264-276) ignores return value by FHE.allowTransient(amount,address(cBase)) (contracts/Darkstop.sol#273)
+Darkstop.cancelOrder(uint256) (contracts/Darkstop.sol#264-276) ignores return value by cBase.confidentialTransfer(msg.sender,amount) (contracts/Darkstop.sol#274)
+Darkstop.claim() (contracts/Darkstop.sol#279-288) ignores return value by FHE.allowTransient(c,address(cQuote)) (contracts/Darkstop.sol#282)
+Darkstop.startEpoch() (contracts/Darkstop.sol#293-320) ignores return value by FHE.allowThis(_epochAggregate) (contracts/Darkstop.sol#308)
+Darkstop.startEpoch() (contracts/Darkstop.sol#293-320) ignores return value by FHE.allowThis(_epochCount) (contracts/Darkstop.sol#309)
+Darkstop.startEpoch() (contracts/Darkstop.sol#293-320) ignores return value by FHE.allowThis(kEff) (contracts/Darkstop.sol#315)
+Darkstop.processOrders(uint32) (contracts/Darkstop.sol#326-356) ignores return value by FHE.allowThis(p) (contracts/Darkstop.sol#343)
+Darkstop.processOrders(uint32) (contracts/Darkstop.sol#326-356) ignores return value by FHE.allowThis(agg) (contracts/Darkstop.sol#349)
+Darkstop.processOrders(uint32) (contracts/Darkstop.sol#326-356) ignores return value by FHE.allowThis(cnt) (contracts/Darkstop.sol#350)
+Darkstop._requestReveal() (contracts/Darkstop.sol#359-367) ignores return value by FHE.allowTransient(exec,address(cBase)) (contracts/Darkstop.sol#362)
+Darkstop.settleEpoch(uint64,bytes) (contracts/Darkstop.sol#374-434) ignores return value by cBase.wrap(address(this),raw) (contracts/Darkstop.sol#412)
+Darkstop.settleEpoch(uint64,bytes) (contracts/Darkstop.sol#374-434) ignores return value by cQuote.wrap(address(this),out) (contracts/Darkstop.sol#419)
+Darkstop.executeSwap(uint256,uint256) (contracts/Darkstop.sol#440-452) ignores return value by router.swapExactTokensForTokens(amountIn,minOut,path,address(this),block.timestamp) (contracts/Darkstop.sol#447)
+Darkstop._grant(euint64,address) (contracts/Darkstop.sol#521-524) ignores return value by FHE.allowThis(v) (contracts/Darkstop.sol#522)
+Darkstop._grant(euint64,address) (contracts/Darkstop.sol#521-524) ignores return value by FHE.allow(v,user) (contracts/Darkstop.sol#523)
+Darkstop._readOracle() (contracts/Darkstop.sol#536-541) ignores return value by (None,answer,None,updatedAt,None) = oracle.latestRoundData() (contracts/Darkstop.sol#537)
+Reference: https://github.com/crytic/slither/wiki/Detector-Documentation#unused-return
+INFO:Detectors:
+Detector: reentrancy-benign
+Reentrancy in Darkstop._requestReveal() (contracts/Darkstop.sol#359-367):
+	External calls:
+	- enough = FHE.ge(_epochCount,_epochThreshold) (contracts/Darkstop.sol#360)
+	- exec = FHE.select(enough,_epochAggregate,FHE.asEuint64(0)) (contracts/Darkstop.sol#361)
+	- FHE.allowTransient(exec,address(cBase)) (contracts/Darkstop.sol#362)
+	- unwrapRequestId = cBase.unwrap(address(this),address(this),exec) (contracts/Darkstop.sol#364)
+	State variables written after the call(s):
+	- phase = Phase.Revealing (contracts/Darkstop.sol#365)
+	- unwrapRequestId = cBase.unwrap(address(this),address(this),exec) (contracts/Darkstop.sol#364)
+Reentrancy in Darkstop.placeOrder(externalEuint64,externalEuint64,externalEbool,bytes) (contracts/Darkstop.sol#230-261):
+	External calls:
+	- requested = FHE.fromExternal(encAmount,inputProof) (contracts/Darkstop.sol#238)
+	- trigger = FHE.fromExternal(encTrigger,inputProof) (contracts/Darkstop.sol#239)
+	- isStop = FHE.fromExternal(encIsStop,inputProof) (contracts/Darkstop.sol#240)
+	- FHE.allowTransient(requested,address(cBase)) (contracts/Darkstop.sol#242)
+	- moved = cBase.confidentialTransferFrom(msg.sender,address(this),requested) (contracts/Darkstop.sol#243)
+	State variables written after the call(s):
+	- o.owner = msg.sender (contracts/Darkstop.sol#247)
+	- o.index = uint32(_activeIds.length) (contracts/Darkstop.sol#248)
+	- o.active = true (contracts/Darkstop.sol#249)
+	- o.amount = moved (contracts/Darkstop.sol#250)
+	- o.trigger = trigger (contracts/Darkstop.sol#251)
+	- o.isStop = isStop (contracts/Darkstop.sol#252)
+	- orderId = nextOrderId ++ (contracts/Darkstop.sol#245)
+Reentrancy in Darkstop.settleEpoch(uint64,bytes) (contracts/Darkstop.sol#374-434):
+	External calls:
+	- FHE.checkSignatures(handles,abi.encode(executed),decryptionProof) (contracts/Darkstop.sol#381)
+	- cBase.finalizeUnwrap(unwrapRequestId,executed,decryptionProof) (contracts/Darkstop.sol#384)
+	- o = this.executeSwap(uint256(sold) * _baseRate,_minOut(uint256(sold) * _baseRate)) (contracts/Darkstop.sol#400-405)
+	- cBase.wrap(address(this),raw) (contracts/Darkstop.sol#412)
+	- cQuote.wrap(address(this),out) (contracts/Darkstop.sol#419)
+	State variables written after the call(s):
+	- cursor = 0 (contracts/Darkstop.sol#432)
+	- settledExecuted = executed (contracts/Darkstop.sol#429)
+	- settledProceeds = proceeds (contracts/Darkstop.sol#431)
+	- settledUnsold = unsold (contracts/Darkstop.sol#430)
+Reentrancy in Darkstop.startEpoch() (contracts/Darkstop.sol#293-320):
+	External calls:
+	- _epochAggregate = FHE.asEuint64(0) (contracts/Darkstop.sol#306)
+	- _epochCount = FHE.asEuint32(0) (contracts/Darkstop.sol#307)
+	State variables written after the call(s):
+	- _epochCount = FHE.asEuint32(0) (contracts/Darkstop.sol#307)
+Reentrancy in Darkstop.startEpoch() (contracts/Darkstop.sol#293-320):
+	External calls:
+	- _epochAggregate = FHE.asEuint64(0) (contracts/Darkstop.sol#306)
+	- _epochCount = FHE.asEuint32(0) (contracts/Darkstop.sol#307)
+	- FHE.allowThis(_epochAggregate) (contracts/Darkstop.sol#308)
+	- FHE.allowThis(_epochCount) (contracts/Darkstop.sol#309)
+	- kEff = FHE.asEuint32(params.minBatchOrders) (contracts/Darkstop.sol#313)
+	- kEff = FHE.add(kEff,FHE.randEuint32(params.kJitter)) (contracts/Darkstop.sol#314)
+	- FHE.allowThis(kEff) (contracts/Darkstop.sol#315)
+	State variables written after the call(s):
+	- _epochThreshold = kEff (contracts/Darkstop.sol#316)
+Reference: https://github.com/crytic/slither/wiki/Detector-Documentation#reentrancy-vulnerabilities-3
+INFO:Detectors:
+Detector: timestamp
+Darkstop.startEpoch() (contracts/Darkstop.sol#293-320) uses timestamp for comparisons
+	Dangerous comparisons:
+	- block.timestamp < uint256(lastEpochStart) + params.minEpochInterval && lastEpochStart != 0 (contracts/Darkstop.sol#294)
+Darkstop._readOracle() (contracts/Darkstop.sol#536-541) uses timestamp for comparisons
+	Dangerous comparisons:
+	- updatedAt > block.timestamp || block.timestamp - updatedAt > params.maxOracleAge (contracts/Darkstop.sol#539)
+Reference: https://github.com/crytic/slither/wiki/Detector-Documentation#block-timestamp
+INFO:Slither:. analyzed (48 contracts with 102 detectors), 33 result(s) found

@@ -1,0 +1,2100 @@
+{
+  "chains": {
+    "bsc_testnet": {
+      "address_type": "evm",
+      "block_explorer": "https://testnet.bscscan.com",
+      "chain_id": 97,
+      "display_name": "BSC Testnet",
+      "lz_endpoint_address": "0x6EDCE65403992e310A62460808c4b910D972f10f",
+      "lz_endpoint_id": 40102
+    },
+    "ethereum_hoodi": {
+      "address_type": "evm",
+      "block_explorer": "https://eth-hoodi.blockscout.com",
+      "chain_id": 560048,
+      "display_name": "Ethereum Hoodi",
+      "lz_endpoint_address": "0x3aCAAf60502791D199a5a5F0B173D78229eBFe32",
+      "lz_endpoint_id": 40449
+    },
+    "ethereum_sepolia": {
+      "address_type": "evm",
+      "block_explorer": "https://eth-sepolia.blockscout.com",
+      "chain_id": 11155111,
+      "display_name": "Ethereum Sepolia",
+      "lz_endpoint_address": "0x6EDCE65403992e310A62460808c4b910D972f10f",
+      "lz_endpoint_id": 40161
+    },
+    "gateway_testnet": {
+      "address_type": "evm",
+      "block_explorer": "https://explorer.testnet.zama.org",
+      "chain_id": 10901,
+      "conduit_hub": "https://hub.conduit.xyz/share/H56c0FfZJVfaNQ8mW8aZO",
+      "display_name": "Gateway Testnet",
+      "lz_endpoint_address": "0x3aCAAf60502791D199a5a5F0B173D78229eBFe32",
+      "lz_endpoint_id": 40424
+    },
+    "polygon_amoy": {
+      "address_type": "evm",
+      "block_explorer": "https://amoy.polygonscan.com/",
+      "chain_id": 80002,
+      "display_name": "Polygon Amoy",
+      "lz_endpoint_address": "0x6EDCE65403992e310A62460808c4b910D972f10f",
+      "lz_endpoint_id": 40267
+    }
+  },
+  "contracts": {
+    "ACL_HOST": {
+      "address": "0xf0Ffdc93b7E186bC2f8CB3dAA75D86d1930A433D",
+      "chain": "ethereum_sepolia",
+      "domain": "protocol",
+      "owner": "PROTOCOL_DAO",
+      "owner_address": "0x08e8a84c3c8c7cba165B1adcf67Ae4639eF84f52",
+      "type": "fhevm_acl"
+    },
+    "ADMIN_MODULE": {
+      "address": "0x53dB449A96d0319DD1f90102dA116Bb9aB0483bB",
+      "chain": "gateway_testnet",
+      "domain": "protocol",
+      "type": "admin_module"
+    },
+    "AMOY_ACL_HOST": {
+      "address": "0xD99Cb9Fc3c42c87f2A4A12e8Fd60318d6bDdf985",
+      "chain": "polygon_amoy",
+      "domain": "protocol",
+      "owner": "AMOY_DAO",
+      "owner_address": "0x46A35F653F7A898aE2072FcEC029b053BD0626A1",
+      "source_verified": true,
+      "type": "fhevm_acl"
+    },
+    "AMOY_CONFIDENTIAL_BRIDGE": {
+      "address": "0x9B3A6c0cCcEE46B60287dA0C915E79cC238bB392",
+      "chain": "polygon_amoy",
+      "domain": "protocol",
+      "note": "Deployed as an empty proxy on 2026-10-28, initialized as ConfidentialBridge (fhevm v0.14.4) by proposal AMOY-2 on 2026-10-29.",
+      "owner": "AMOY_DAO",
+      "owner_address": "0x46A35F653F7A898aE2072FcEC029b053BD0626A1",
+      "type": "fhevm_confidential_bridge"
+    },
+    "AMOY_DAO": {
+      "address": "0x46A35F653F7A898aE2072FcEC029b053BD0626A1",
+      "app": "https://app.aragon.org/dao/polygon-amoy/0x46A35F653F7A898aE2072FcEC029b053BD0626A1/",
+      "chain": "polygon_amoy",
+      "domain": "protocol",
+      "note": "Aragon governance DAO on Polygon Amoy. Owns AMOY_ACL_HOST since 2026-10-27.",
+      "type": "aragon_dao"
+    },
+    "AMOY_FHEVM_EXECUTOR": {
+      "address": "0x89420269f61e4db00545cd99da0aEcA7fF0912f9",
+      "chain": "polygon_amoy",
+      "domain": "protocol",
+      "source_verified": true,
+      "type": "fhevm_executor"
+    },
+    "AMOY_HCU_LIMIT": {
+      "address": "0x462f1920A9a7b5Aa74A36c3f49E38C34392B0546",
+      "chain": "polygon_amoy",
+      "domain": "protocol",
+      "source_verified": true,
+      "type": "fhevm_hcu_limit"
+    },
+    "AMOY_INPUT_VERIFIER": {
+      "address": "0x6e5A7D8b0c645467Cba7e62D6624917085118631",
+      "chain": "polygon_amoy",
+      "domain": "protocol",
+      "source_verified": true,
+      "type": "fhevm_verifier"
+    },
+    "AMOY_KMS_VERIFIER": {
+      "address": "0xCD1D89E311bce4C8DEa9a0857a0c9A4E153D4041",
+      "chain": "polygon_amoy",
+      "domain": "protocol",
+      "source_verified": true,
+      "type": "fhevm_kms_verifier"
+    },
+    "AMOY_PAUSER_SET_HOST": {
+      "address": "0xbD005B85E5de614661111930684d6F61D4a914a3",
+      "chain": "polygon_amoy",
+      "deployment_block": 40430181,
+      "domain": "protocol",
+      "note": "Immutable PauserSet on Polygon Amoy. Registered pauser: 0xb7D919BDC506E23BE2f34E9dBa25B2Af4C5141f0",
+      "source_verified": true,
+      "type": "pauser_set"
+    },
+    "AMOY_PROTOCOL_CONFIG": {
+      "address": "0x4CcF009Aba90D04f52b31fc7aDdE240578aFe10F",
+      "chain": "polygon_amoy",
+      "domain": "protocol",
+      "source_verified": true,
+      "type": "fhevm_protocol_config"
+    },
+    "AMOY_USDC_MOCK": {
+      "address": "0x8516e725223e3F829537D6A877E1aAE954811B69",
+      "chain": "polygon_amoy",
+      "domain": "product",
+      "name": "USD Coin (Mock)",
+      "note": "Mock USDC on Polygon Amoy. Minting restricted to 1M tokens.",
+      "symbol": "USDCMock",
+      "type": "erc20"
+    },
+    "AMOY_USDT_MOCK": {
+      "address": "0x164F5A056166d8F2ce09FdAc6d040209a8C94d01",
+      "chain": "polygon_amoy",
+      "domain": "product",
+      "name": "Tether USD (Mock)",
+      "note": "Mock USDT on Polygon Amoy. Minting restricted to 1M tokens",
+      "symbol": "USDTMock",
+      "type": "erc20"
+    },
+    "BITWISE_USDC_RWA_LENDING_DEPOSIT_VAULT_BATCHER": {
+      "address": "0x64D3E697543C03AA37639d671A46F521C3b0e6Fe",
+      "chain": "ethereum_sepolia",
+      "deployment_block": 11613164,
+      "domain": "product",
+      "note": "DepositVaultBatcherConfidential. Batches confidential assets into the Bitwise RWA Lending vault. Deploy block 11613164.",
+      "owner": "0x974b27af6914F9A5976c777d840ff5F406F3f828",
+      "side": "deposit",
+      "source_verified": true,
+      "type": "vault_batcher",
+      "vault": "BITWISE_USDC_RWA_LENDING_VAULT",
+      "vault_address": "0x5461A9daA6392F8f99AC4825EE1254De00d36Ff0"
+    },
+    "BITWISE_USDC_RWA_LENDING_REDEEM_VAULT_BATCHER": {
+      "address": "0x6475e7D437eC86C0dB95F97b603998F712682c92",
+      "chain": "ethereum_sepolia",
+      "deployment_block": 11613107,
+      "domain": "product",
+      "note": "RedeemVaultBatcherConfidential. Batches confidential share redemptions from the Bitwise RWA Lending vault.",
+      "owner": "0x974b27af6914F9A5976c777d840ff5F406F3f828",
+      "side": "redeem",
+      "source_verified": true,
+      "type": "vault_batcher",
+      "vault": "BITWISE_USDC_RWA_LENDING_VAULT",
+      "vault_address": "0x5461A9daA6392F8f99AC4825EE1254De00d36Ff0"
+    },
+    "BITWISE_USDC_RWA_LENDING_VAULT": {
+      "address": "0x5461A9daA6392F8f99AC4825EE1254De00d36Ff0",
+      "chain": "ethereum_sepolia",
+      "deployment_block": 11612923,
+      "domain": "product",
+      "name": "Bitwise RWA Lending",
+      "note": "Morpho VaultV2 'Bitwise RWA Lending'. Its share token is the underlying of CONFIDENTIAL_BITWISE_USDC_RWA.",
+      "source_verified": true,
+      "symbol": "bwUSDCr",
+      "type": "erc4626_vault",
+      "underlying_token": "USDC_MOCK",
+      "underlying_token_address": "0x9b5Cd13b8eFbB58Dc25A05CF411D8056058aDFfF"
+    },
+    "BNB_ACL_HOST": {
+      "address": "0x9Adac873Ae2f737AF011f0778305Cff0B220ac36",
+      "chain": "bsc_testnet",
+      "domain": "protocol",
+      "owner": "BNB_TESTNET_DAO",
+      "owner_address": "0xE3c1b892FfC56d7653c7F9c76Bc2D91AEe768d17",
+      "source_verified": true,
+      "type": "fhevm_acl"
+    },
+    "BNB_CONFIDENTIAL_BRIDGE": {
+      "address": "0x09564bb4558A45422e467050f7a5939468542FcD",
+      "chain": "bsc_testnet",
+      "domain": "protocol",
+      "owner": "BNB_TESTNET_DAO",
+      "owner_address": "0xE3c1b892FfC56d7653c7F9c76Bc2D91AEe768d17",
+      "source_verified": true,
+      "type": "fhevm_confidential_bridge"
+    },
+    "BNB_CONFIDENTIAL_USDC_MOCK": {
+      "address": "0xbD875FBC6048461f703691793049Da082CeF9e78",
+      "chain": "bsc_testnet",
+      "deployment_block": 143691546,
+      "domain": "product",
+      "name": "Confidential USDC (Mock)",
+      "owner": "BNB_TESTNET_DAO",
+      "owner_address": "0xE3c1b892FfC56d7653c7F9c76Bc2D91AEe768d17",
+      "symbol": "cUSDCMock",
+      "type": "confidential_wrapper",
+      "underlying_token": "0xF468c93b4F9c5Fc72698d0674B7C5c61ceD124DC"
+    },
+    "BNB_FHEVM_EXECUTOR": {
+      "address": "0x24f6bBCd97E2FE90E43cb9C32B89A9828d8Ece08",
+      "chain": "bsc_testnet",
+      "domain": "protocol",
+      "source_verified": true,
+      "type": "fhevm_executor"
+    },
+    "BNB_HCU_LIMIT": {
+      "address": "0x7bDfa66E82659de3e47C6bc69E97B82f7142441E",
+      "chain": "bsc_testnet",
+      "domain": "protocol",
+      "source_verified": true,
+      "type": "fhevm_hcu_limit"
+    },
+    "BNB_INPUT_VERIFIER": {
+      "address": "0xDd378841F0125656b97818d9d371e1027Df4c424",
+      "chain": "bsc_testnet",
+      "domain": "protocol",
+      "source_verified": true,
+      "type": "fhevm_verifier"
+    },
+    "BNB_KMS_VERIFIER": {
+      "address": "0x1F7CAD0c05fDED5F988683AdfDB4F242b310cdcB",
+      "chain": "bsc_testnet",
+      "domain": "protocol",
+      "source_verified": true,
+      "type": "fhevm_kms_verifier"
+    },
+    "BNB_PAUSER_SET_HOST": {
+      "address": "0x50BE8E5f57bd7A8A22fEfd0340Bbe8b425A4a1A3",
+      "chain": "bsc_testnet",
+      "domain": "protocol",
+      "note": "Immutable PauserSet on BNB Testnet. Registered pauser: 0xb7D919BDC506E23BE2f34E9dBa25B2Af4C5141f0",
+      "source_verified": true,
+      "type": "pauser_set"
+    },
+    "BNB_PROTOCOL_CONFIG": {
+      "address": "0xC320dd3d4e15D8E4c20dff42fE09Aa936A88b3ED",
+      "chain": "bsc_testnet",
+      "domain": "protocol",
+      "source_verified": true,
+      "type": "fhevm_protocol_config"
+    },
+    "BNB_TESTNET_DAO": {
+      "address": "0xE3c1b892FfC56d7653c7F9c76Bc2D91AEe768d17",
+      "app": "https://app.aragon.org/dao/bnb-testnet/0xE3c1b892FfC56d7653c7F9c76Bc2D91AEe768d17/",
+      "chain": "bsc_testnet",
+      "domain": "protocol",
+      "note": "Aragon governance DAO on BNB Testnet. Owns BNB_ACL_HOST since 2026-11-17.",
+      "type": "aragon_dao"
+    },
+    "BNB_TOKEN_WRAPPER_REGISTRY": {
+      "address": "0x84c5B9669b1BA109D31096c64AFEF1473Ac4Db43",
+      "chain": "bsc_testnet",
+      "domain": "product",
+      "name": "Wrappers Registry",
+      "note": "ConfidentialTokenWrappersRegistry. Lists the chain's confidential wrappers.",
+      "owner": "BNB_TESTNET_DAO",
+      "owner_address": "0xE3c1b892FfC56d7653c7F9c76Bc2D91AEe768d17",
+      "type": "token_wrapper_registry"
+    },
+    "BRON_MOCK": {
+      "address": "0xFf021fB13cA64e5354c62c954b949a88cfDEb25E",
+      "chain": "ethereum_sepolia",
+      "domain": "product",
+      "name": "Bron (Mock)",
+      "note": "Mock BRON. Minting restricted to 1M tokens",
+      "owner": "PROTOCOL_DAO",
+      "owner_address": "0x08e8a84c3c8c7cba165B1adcf67Ae4639eF84f52",
+      "symbol": "BRONMock",
+      "type": "erc20"
+    },
+    "CIPHERTEXT_COMMITS": {
+      "address": "0xE327808C4aD514D6bd405e1f12cC86Fcd08e5228",
+      "chain": "gateway_testnet",
+      "domain": "protocol",
+      "type": "gateway_ciphertext_commits"
+    },
+    "CONFIDENTIAL_BRIDGE": {
+      "address": "0x5E086c3046dd104230dfaA51FBdefaBda3BEb996",
+      "chain": "ethereum_sepolia",
+      "domain": "protocol",
+      "note": "Deployed as an empty proxy on 2026-10-28, initialized as ConfidentialBridge (fhevm v0.14.4) by proposal SETUP_1-54 on 2026-10-29.",
+      "owner": "PROTOCOL_DAO",
+      "owner_address": "0x08e8a84c3c8c7cba165B1adcf67Ae4639eF84f52",
+      "type": "fhevm_confidential_bridge"
+    },
+    "CONFIDENTIAL_BRON_MOCK": {
+      "address": "0xaa5612FA27c927a0c7961f5AEFEE5ba3A0F9C891",
+      "chain": "ethereum_sepolia",
+      "deployment_block": 10162162,
+      "domain": "product",
+      "name": "Confidential BRON (Mock)",
+      "owner": "PROTOCOL_DAO",
+      "owner_address": "0x08e8a84c3c8c7cba165B1adcf67Ae4639eF84f52",
+      "symbol": "cBRONMock",
+      "type": "confidential_wrapper",
+      "underlying_token": "0xFf021fB13cA64e5354c62c954b949a88cfDEb25E"
+    },
+    "CONFIDENTIAL_GTUSDCF": {
+      "address": "0x16F928eb87505eDD08554aa8B28c30f46F7B0c66",
+      "chain": "ethereum_sepolia",
+      "deployment_block": 12125606,
+      "domain": "product",
+      "name": "Confidential gtusdcf",
+      "owner": "PROTOCOL_DAO",
+      "owner_address": "0x08e8a84c3c8c7cba165B1adcf67Ae4639eF84f52",
+      "symbol": "cgtusdcf",
+      "type": "confidential_wrapper",
+      "underlying_token": "GAUNTLET_USDC_FRONTIER_VAULT",
+      "underlying_token_address": "0xAbca19eaBB28E7Af4D4497916e3212E705Bbed59"
+    },
+    "CONFIDENTIAL_LINK": {
+      "address": "0x5d25a8B488354523A9105f541F428c1524b5eB64",
+      "chain": "ethereum_sepolia",
+      "deployment_block": 12125608,
+      "domain": "product",
+      "name": "Confidential LINK",
+      "owner": "PROTOCOL_DAO",
+      "owner_address": "0x08e8a84c3c8c7cba165B1adcf67Ae4639eF84f52",
+      "symbol": "cLINK",
+      "type": "confidential_wrapper",
+      "underlying_token": "0x779877A7B0D9E8603169DdbD7836e478b4624789"
+    },
+    "CONFIDENTIAL_LSTZAMA_MOCK": {
+      "address": "0x5761e0778Df6a8c3B521bDcfA0450cace853EABA",
+      "chain": "ethereum_sepolia",
+      "deployment_block": 12315618,
+      "domain": "product",
+      "name": "Confidential lstZAMAMock",
+      "owner": "PROTOCOL_DAO",
+      "owner_address": "0x08e8a84c3c8c7cba165B1adcf67Ae4639eF84f52",
+      "symbol": "clstZAMAMock",
+      "type": "confidential_wrapper",
+      "underlying_token": "0xdaf4BB2B0C687682ad95EE4C379FbBC7c07b8f53"
+    },
+    "CONFIDENTIAL_LSTZAMA_MOCK_ARTIFACT_COPROCESSOR": {
+      "address": "0x156d3e51a36BacB36e7B254f1Ef101b9dd777887",
+      "chain": "ethereum_sepolia",
+      "deployment_block": 12315602,
+      "domain": "product",
+      "name": "Confidential lstZAMA-Mock-Artifact-Coprocessor",
+      "owner": "PROTOCOL_DAO",
+      "owner_address": "0x08e8a84c3c8c7cba165B1adcf67Ae4639eF84f52",
+      "symbol": "clstZAMA-Mock-Artifact-Coprocessor",
+      "type": "confidential_wrapper",
+      "underlying_token": "0x5C92dA0d82691223Bed3D9EB0dE4229595158876"
+    },
+    "CONFIDENTIAL_LSTZAMA_MOCK_BLOCKSCAPE_COPROCESSOR": {
+      "address": "0xE35A2c2333100E14B6470F4f771c67D33cAD631e",
+      "chain": "ethereum_sepolia",
+      "deployment_block": 12315600,
+      "domain": "product",
+      "name": "Confidential lstZAMA-Mock-Blockscape-Coprocessor",
+      "owner": "PROTOCOL_DAO",
+      "owner_address": "0x08e8a84c3c8c7cba165B1adcf67Ae4639eF84f52",
+      "symbol": "clstZAMA-Mock-Blockscape-Coprocessor",
+      "type": "confidential_wrapper",
+      "underlying_token": "0xa8820b4d72f5121194947eaC342D43ccca8e515a"
+    },
+    "CONFIDENTIAL_LSTZAMA_MOCK_CONDUIT_KMS": {
+      "address": "0x34071E984eAfBc6E7CF9c4Dc994CBB38f83BCa10",
+      "chain": "ethereum_sepolia",
+      "deployment_block": 12315617,
+      "domain": "product",
+      "name": "Confidential lstZAMA-Mock-Conduit-KMS",
+      "owner": "PROTOCOL_DAO",
+      "owner_address": "0x08e8a84c3c8c7cba165B1adcf67Ae4639eF84f52",
+      "symbol": "clstZAMA-Mock-Conduit-KMS",
+      "type": "confidential_wrapper",
+      "underlying_token": "0xeF796fdAEeD3Ad7C0b8a2Fe048bBB33698C4E6A3"
+    },
+    "CONFIDENTIAL_LSTZAMA_MOCK_DFNS_KMS": {
+      "address": "0x5F4dBe52f356D90988693eF782aA8Dd25714BFbb",
+      "chain": "ethereum_sepolia",
+      "deployment_block": 12315605,
+      "domain": "product",
+      "name": "Confidential lstZAMA-Mock-Dfns-KMS",
+      "owner": "PROTOCOL_DAO",
+      "owner_address": "0x08e8a84c3c8c7cba165B1adcf67Ae4639eF84f52",
+      "symbol": "clstZAMA-Mock-Dfns-KMS",
+      "type": "confidential_wrapper",
+      "underlying_token": "0x1554713c8D82c5d86D1Cb65C2119fEf069B5477A"
+    },
+    "CONFIDENTIAL_LSTZAMA_MOCK_ETHERSCAN_KMS": {
+      "address": "0xE72D8990d7Ab2b592AcF6965171Fd5E6e4b910bC",
+      "chain": "ethereum_sepolia",
+      "deployment_block": 12315616,
+      "domain": "product",
+      "name": "Confidential lstZAMA-Mock-Etherscan-KMS",
+      "owner": "PROTOCOL_DAO",
+      "owner_address": "0x08e8a84c3c8c7cba165B1adcf67Ae4639eF84f52",
+      "symbol": "clstZAMA-Mock-Etherscan-KMS",
+      "type": "confidential_wrapper",
+      "underlying_token": "0xA74ECcFa8F54f7fC5a211aD916E45B53AaCea30f"
+    },
+    "CONFIDENTIAL_LSTZAMA_MOCK_FIGMENT_KMS": {
+      "address": "0xa8585f0571f4cFdd6EF1027ebe52F2Af4CFda791",
+      "chain": "ethereum_sepolia",
+      "deployment_block": 12315607,
+      "domain": "product",
+      "name": "Confidential lstZAMA-Mock-Figment-KMS",
+      "owner": "PROTOCOL_DAO",
+      "owner_address": "0x08e8a84c3c8c7cba165B1adcf67Ae4639eF84f52",
+      "symbol": "clstZAMA-Mock-Figment-KMS",
+      "type": "confidential_wrapper",
+      "underlying_token": "0xfA51BB8F1C48CB38e611e79Cc3687E969e06eD34"
+    },
+    "CONFIDENTIAL_LSTZAMA_MOCK_FIREBLOCKS_KMS": {
+      "address": "0x42029784f9d7e2cA2e28B81BDA2E28E958E6dC94",
+      "chain": "ethereum_sepolia",
+      "deployment_block": 12315608,
+      "domain": "product",
+      "name": "Confidential lstZAMA-Mock-Fireblocks-KMS",
+      "owner": "PROTOCOL_DAO",
+      "owner_address": "0x08e8a84c3c8c7cba165B1adcf67Ae4639eF84f52",
+      "symbol": "clstZAMA-Mock-Fireblocks-KMS",
+      "type": "confidential_wrapper",
+      "underlying_token": "0x49154bA5B3e1C2Ef869AeDEEd396AA1554B471f2"
+    },
+    "CONFIDENTIAL_LSTZAMA_MOCK_INFSTONES_KMS": {
+      "address": "0x0F39F1Ad83d7C36aDB64e27887e58464DcF17034",
+      "chain": "ethereum_sepolia",
+      "deployment_block": 12315609,
+      "domain": "product",
+      "name": "Confidential lstZAMA-Mock-InfStones-KMS",
+      "owner": "PROTOCOL_DAO",
+      "owner_address": "0x08e8a84c3c8c7cba165B1adcf67Ae4639eF84f52",
+      "symbol": "clstZAMA-Mock-InfStones-KMS",
+      "type": "confidential_wrapper",
+      "underlying_token": "0x3Fc8A9B8DA1e037C375cEa8B70E4c34A6410405F"
+    },
+    "CONFIDENTIAL_LSTZAMA_MOCK_LAYERZERO_KMS": {
+      "address": "0x22c67B4ABAFFa73D879f87676121CA01feBEC424",
+      "chain": "ethereum_sepolia",
+      "deployment_block": 12315611,
+      "domain": "product",
+      "name": "Confidential lstZAMA-Mock-LayerZero-KMS",
+      "owner": "PROTOCOL_DAO",
+      "owner_address": "0x08e8a84c3c8c7cba165B1adcf67Ae4639eF84f52",
+      "symbol": "clstZAMA-Mock-LayerZero-KMS",
+      "type": "confidential_wrapper",
+      "underlying_token": "0x46A38e02d333Ec929917B7820dF1d257Ac35cf22"
+    },
+    "CONFIDENTIAL_LSTZAMA_MOCK_LEDGER_KMS": {
+      "address": "0x8cEAcA7C8456cf6A20FF3a1A4Cd67dF0386D1524",
+      "chain": "ethereum_sepolia",
+      "deployment_block": 12315612,
+      "domain": "product",
+      "name": "Confidential lstZAMA-Mock-Ledger-KMS",
+      "owner": "PROTOCOL_DAO",
+      "owner_address": "0x08e8a84c3c8c7cba165B1adcf67Ae4639eF84f52",
+      "symbol": "clstZAMA-Mock-Ledger-KMS",
+      "type": "confidential_wrapper",
+      "underlying_token": "0x713785f680f26C6EecdD22167bb78A47Ed2BAe60"
+    },
+    "CONFIDENTIAL_LSTZAMA_MOCK_LUGANODES_COPROCESSOR": {
+      "address": "0xD0288cEF468eA04856b1b2C98A9136ff6e30d1d1",
+      "chain": "ethereum_sepolia",
+      "deployment_block": 12315603,
+      "domain": "product",
+      "name": "Confidential lstZAMA-Mock-Luganodes-Coprocessor",
+      "owner": "PROTOCOL_DAO",
+      "owner_address": "0x08e8a84c3c8c7cba165B1adcf67Ae4639eF84f52",
+      "symbol": "clstZAMA-Mock-Luganodes-Coprocessor",
+      "type": "confidential_wrapper",
+      "underlying_token": "0xb8Ca2A27e3340ce8b79110B107F68B23a2f0Bc72"
+    },
+    "CONFIDENTIAL_LSTZAMA_MOCK_OMAKASE_KMS": {
+      "address": "0x730c64a522fEe787b95D5Ce1C1100b97b4Fdc970",
+      "chain": "ethereum_sepolia",
+      "deployment_block": 12315613,
+      "domain": "product",
+      "name": "Confidential lstZAMA-Mock-Omakase-KMS",
+      "owner": "PROTOCOL_DAO",
+      "owner_address": "0x08e8a84c3c8c7cba165B1adcf67Ae4639eF84f52",
+      "symbol": "clstZAMA-Mock-Omakase-KMS",
+      "type": "confidential_wrapper",
+      "underlying_token": "0xf227B595AFBE221ea5795844A4682579B3E51EE9"
+    },
+    "CONFIDENTIAL_LSTZAMA_MOCK_OPENZEPPELIN_KMS": {
+      "address": "0x935223B5bEdcFFfD00f85cdD4506A0596FDF1a7E",
+      "chain": "ethereum_sepolia",
+      "deployment_block": 12315615,
+      "domain": "product",
+      "name": "Confidential lstZAMA-Mock-OpenZeppelin-KMS",
+      "owner": "PROTOCOL_DAO",
+      "owner_address": "0x08e8a84c3c8c7cba165B1adcf67Ae4639eF84f52",
+      "symbol": "clstZAMA-Mock-OpenZeppelin-KMS",
+      "type": "confidential_wrapper",
+      "underlying_token": "0x859E5092f338e041D93e63D8417665b9d2A658C2"
+    },
+    "CONFIDENTIAL_LSTZAMA_MOCK_P2P_COPROCESSOR": {
+      "address": "0x7C2a7D212d3A2bd42cD775e148765A8D1a55C06E",
+      "chain": "ethereum_sepolia",
+      "deployment_block": 12315601,
+      "domain": "product",
+      "name": "Confidential lstZAMA-Mock-P2P-Coprocessor",
+      "owner": "PROTOCOL_DAO",
+      "owner_address": "0x08e8a84c3c8c7cba165B1adcf67Ae4639eF84f52",
+      "symbol": "clstZAMA-Mock-P2P-Coprocessor",
+      "type": "confidential_wrapper",
+      "underlying_token": "0x2d3C524A0875411B26fEC67e7a075fcB8847f2cf"
+    },
+    "CONFIDENTIAL_LSTZAMA_MOCK_STAKECAPITAL_KMS": {
+      "address": "0x363bAaf5DF76f6bC980E99d16fb36c1371707D22",
+      "chain": "ethereum_sepolia",
+      "deployment_block": 12315614,
+      "domain": "product",
+      "name": "Confidential lstZAMA-Mock-StakeCapital-KMS",
+      "owner": "PROTOCOL_DAO",
+      "owner_address": "0x08e8a84c3c8c7cba165B1adcf67Ae4639eF84f52",
+      "symbol": "clstZAMA-Mock-StakeCapital-KMS",
+      "type": "confidential_wrapper",
+      "underlying_token": "0x7dcA93dd9553C23eE24A78e745Ef9DD7dccbD7c2"
+    },
+    "CONFIDENTIAL_LSTZAMA_MOCK_UNIT410_KMS": {
+      "address": "0xc9a73f84084cF4e08065670aaca433A4787a69c3",
+      "chain": "ethereum_sepolia",
+      "deployment_block": 12315610,
+      "domain": "product",
+      "name": "Confidential lstZAMA-Mock-Unit410-KMS",
+      "owner": "PROTOCOL_DAO",
+      "owner_address": "0x08e8a84c3c8c7cba165B1adcf67Ae4639eF84f52",
+      "symbol": "clstZAMA-Mock-Unit410-KMS",
+      "type": "confidential_wrapper",
+      "underlying_token": "0x0045bCd42BcB8D1A51E686321e1E11b83f66EE2A"
+    },
+    "CONFIDENTIAL_LSTZAMA_MOCK_ZAMA_COPROCESSOR": {
+      "address": "0x2a10FfB6BdcC9B8E6DB12285962B7A029FBfB4a7",
+      "chain": "ethereum_sepolia",
+      "deployment_block": 12315599,
+      "domain": "product",
+      "name": "Confidential lstZAMA-Mock-Zama-Coprocessor",
+      "owner": "PROTOCOL_DAO",
+      "owner_address": "0x08e8a84c3c8c7cba165B1adcf67Ae4639eF84f52",
+      "symbol": "clstZAMA-Mock-Zama-Coprocessor",
+      "type": "confidential_wrapper",
+      "underlying_token": "0x04F33a5c15DB8e6D2b6d157641a3b38d4e0D72B4"
+    },
+    "CONFIDENTIAL_LSTZAMA_MOCK_ZAMA_KMS": {
+      "address": "0xa6B5FcF59fe6421713860a762a5fAc3F8e33876F",
+      "chain": "ethereum_sepolia",
+      "deployment_block": 12315604,
+      "domain": "product",
+      "name": "Confidential lstZAMA-Mock-Zama-KMS",
+      "owner": "PROTOCOL_DAO",
+      "owner_address": "0x08e8a84c3c8c7cba165B1adcf67Ae4639eF84f52",
+      "symbol": "clstZAMA-Mock-Zama-KMS",
+      "type": "confidential_wrapper",
+      "underlying_token": "0x67853d9D3431b19ACE0B3Bf14d01f420558B6Df6"
+    },
+    "CONFIDENTIAL_STEAKCUSDC_MOCK": {
+      "address": "0x13F7d34A4f0102734F19E3Ff16e068Fe194B28c4",
+      "chain": "ethereum_sepolia",
+      "deployment_block": 11167093,
+      "domain": "product",
+      "name": "Confidential steakcUSDC (Mock)",
+      "owner": "PROTOCOL_DAO",
+      "owner_address": "0x08e8a84c3c8c7cba165B1adcf67Ae4639eF84f52",
+      "symbol": "csteakcUSDC (Mock)",
+      "type": "confidential_wrapper",
+      "underlying_token": "0x6AB54988261AEC573a2CA13cF802d3B1114f864C"
+    },
+    "CONFIDENTIAL_SWAP": {
+      "address": "0xab86445f72A64A99C8d248dcE004915B45C88e20",
+      "admin_role": "0xca4AAcE42e1B0D846E2564C910A1DE78Cea7Ad26",
+      "chain": "ethereum_sepolia",
+      "deployment_block": 11687343,
+      "domain": "product",
+      "name": "Confidential Swap",
+      "note": "ConfidentialSwap (UUPS proxy), the RFQ protocol for swaps between confidential tokens.",
+      "type": "confidential_swap"
+    },
+    "CONFIDENTIAL_TGBP": {
+      "address": "0x167DC962808B32CFFFc7e14B5018c0bE06A3A208",
+      "chain": "ethereum_sepolia",
+      "deployment_block": 10464441,
+      "domain": "product",
+      "name": "Confidential tGBP",
+      "owner": "PROTOCOL_DAO",
+      "owner_address": "0x08e8a84c3c8c7cba165B1adcf67Ae4639eF84f52",
+      "symbol": "ctGBP",
+      "type": "confidential_wrapper",
+      "underlying_token": "0xf6Ef9ADB61A48E29E36bc873070A46A3D2667ff3"
+    },
+    "CONFIDENTIAL_TGBP_MOCK": {
+      "address": "0xfCE5c7069c5525eF6c8C2b2E35A745bA20a2F7CC",
+      "chain": "ethereum_sepolia",
+      "deployment_block": 10162164,
+      "domain": "product",
+      "name": "Confidential tGBP (Mock)",
+      "owner": "PROTOCOL_DAO",
+      "owner_address": "0x08e8a84c3c8c7cba165B1adcf67Ae4639eF84f52",
+      "symbol": "ctGBPMock",
+      "type": "confidential_wrapper",
+      "underlying_token": "0x93c931278A2aad1916783F952f94276eA5111442"
+    },
+    "CONFIDENTIAL_USDC_MOCK": {
+      "address": "0x7c5BF43B851c1dff1a4feE8dB225b87f2C223639",
+      "chain": "ethereum_sepolia",
+      "deployment_block": 10162159,
+      "domain": "product",
+      "name": "Confidential USDC (Mock)",
+      "owner": "PROTOCOL_DAO",
+      "owner_address": "0x08e8a84c3c8c7cba165B1adcf67Ae4639eF84f52",
+      "symbol": "cUSDCMock",
+      "type": "confidential_wrapper",
+      "underlying_token": "0x9b5Cd13b8eFbB58Dc25A05CF411D8056058aDFfF"
+    },
+    "CONFIDENTIAL_USDT_MOCK": {
+      "address": "0x4E7B06D78965594eB5EF5414c357ca21E1554491",
+      "chain": "ethereum_sepolia",
+      "deployment_block": 10245287,
+      "domain": "product",
+      "name": "Confidential USDT (Mock)",
+      "owner": "PROTOCOL_DAO",
+      "owner_address": "0x08e8a84c3c8c7cba165B1adcf67Ae4639eF84f52",
+      "symbol": "cUSDTMock",
+      "type": "confidential_wrapper",
+      "underlying_token": "0xa7dA08FafDC9097Cc0E7D4f113A61e31d7e8e9b0"
+    },
+    "CONFIDENTIAL_WETH_MOCK": {
+      "address": "0x46208622DA27d91db4f0393733C8BA082ed83158",
+      "chain": "ethereum_sepolia",
+      "deployment_block": 10162161,
+      "domain": "product",
+      "name": "Confidential WETH (Mock)",
+      "owner": "PROTOCOL_DAO",
+      "owner_address": "0x08e8a84c3c8c7cba165B1adcf67Ae4639eF84f52",
+      "symbol": "cWETHMock",
+      "type": "confidential_wrapper",
+      "underlying_token": "0xff54739b16576FA5402F211D0b938469Ab9A5f3F"
+    },
+    "CONFIDENTIAL_WINTERMUTE_WBTC_DEPOSIT_VAULT_BATCHER": {
+      "address": "0xcc30AD76e1854bd5a192fC6407c211F2ec57294E",
+      "chain": "ethereum_sepolia",
+      "deployment_block": 11613219,
+      "domain": "product",
+      "note": "DepositVaultBatcherConfidential. Batches confidential assets into the Wintermute WBTC Select vault. Deploy block 11613219.",
+      "owner": "0x974b27af6914F9A5976c777d840ff5F406F3f828",
+      "side": "deposit",
+      "source_verified": true,
+      "type": "vault_batcher",
+      "vault": "CONFIDENTIAL_WINTERMUTE_WBTC_VAULT",
+      "vault_address": "0xe5A5b28809fC23c1207cFCD4BB50C613e6bf36D4"
+    },
+    "CONFIDENTIAL_WINTERMUTE_WBTC_REDEEM_VAULT_BATCHER": {
+      "address": "0xaf3a7b5f437890a7B57f74155879E1F2D89fd202",
+      "chain": "ethereum_sepolia",
+      "deployment_block": 11613156,
+      "domain": "product",
+      "note": "RedeemVaultBatcherConfidential. Batches confidential share redemptions from the Wintermute WBTC Select vault.",
+      "owner": "0x974b27af6914F9A5976c777d840ff5F406F3f828",
+      "side": "redeem",
+      "source_verified": true,
+      "type": "vault_batcher",
+      "vault": "CONFIDENTIAL_WINTERMUTE_WBTC_VAULT",
+      "vault_address": "0xe5A5b28809fC23c1207cFCD4BB50C613e6bf36D4"
+    },
+    "CONFIDENTIAL_WINTERMUTE_WBTC_VAULT": {
+      "address": "0xe5A5b28809fC23c1207cFCD4BB50C613e6bf36D4",
+      "chain": "ethereum_sepolia",
+      "deployment_block": 11612877,
+      "domain": "product",
+      "name": "Wintermute WBTC Select",
+      "note": "Morpho VaultV2 'Wintermute WBTC Select'. Its share token is the underlying of CONFIDENTIAL_ARMCWBTC.",
+      "source_verified": true,
+      "symbol": "armWBTCs",
+      "type": "erc4626_vault",
+      "underlying_token": "0x29f2D40B0605204364af54EC677bD022dA425d03"
+    },
+    "CONFIDENTIAL_WINTERMUTE_WBTC_WHITELIST_SEND_ASSETS_GATE": {
+      "address": "0x3e576e446fbf5eAd7e90C8b200Af1aa918023084",
+      "chain": "ethereum_sepolia",
+      "deployment_block": 11612881,
+      "domain": "product",
+      "note": "WhitelistSendAssetsGate on the Wintermute WBTC Select vault; allowlists its deposit batcher as the vault's depositor.",
+      "source_verified": true,
+      "type": "whitelist_gate",
+      "vault": "CONFIDENTIAL_WINTERMUTE_WBTC_VAULT",
+      "vault_address": "0xe5A5b28809fC23c1207cFCD4BB50C613e6bf36D4"
+    },
+    "CONFIDENTIAL_XAUT_MOCK": {
+      "address": "0xe4FcF848739845BC81Dee1d5352cf3844F0a60C7",
+      "chain": "ethereum_sepolia",
+      "deployment_block": 10348663,
+      "domain": "product",
+      "name": "Confidential XAUt (Mock)",
+      "owner": "PROTOCOL_DAO",
+      "owner_address": "0x08e8a84c3c8c7cba165B1adcf67Ae4639eF84f52",
+      "symbol": "cXAUtMock",
+      "type": "confidential_wrapper",
+      "underlying_token": "0x24377AE4AA0C45ecEe71225007f17c5D423dd940"
+    },
+    "CONFIDENTIAL_ZAMA_MOCK": {
+      "address": "0xf2D628d2598aF4eAF94CB76a437Ff86CA78FfbFB",
+      "chain": "ethereum_sepolia",
+      "deployment_block": 10162163,
+      "domain": "product",
+      "name": "Confidential ZAMA (Mock)",
+      "owner": "PROTOCOL_DAO",
+      "owner_address": "0x08e8a84c3c8c7cba165B1adcf67Ae4639eF84f52",
+      "symbol": "cZAMAMock",
+      "type": "confidential_wrapper",
+      "underlying_token": "ZAMA_MOCK",
+      "underlying_token_address": "0x9216F67a276B4bf1D883C4Ec24095C2bc53C2ef4"
+    },
+    "DECRYPTION": {
+      "address": "0x5D8BD78e2ea6bbE41f26dFe9fdaEAa349e077478",
+      "chain": "gateway_testnet",
+      "domain": "protocol",
+      "type": "gateway_decryption"
+    },
+    "FEES_SENDER_TO_BURNER": {
+      "address": "0x826106E9428460449d35F724F7098d0a67369AE2",
+      "chain": "gateway_testnet",
+      "domain": "protocol",
+      "note": "Sends fees from Gateway Testnet to the burner on Sepolia",
+      "type": "fees_sender_to_burner"
+    },
+    "FHEVM_EXECUTOR": {
+      "address": "0x92C920834Ec8941d2C77D188936E1f7A6f49c127",
+      "chain": "ethereum_sepolia",
+      "domain": "protocol",
+      "type": "fhevm_executor"
+    },
+    "FLOWDESK_AUSD_RWA_DEPOSIT_VAULT_BATCHER": {
+      "address": "0x0733352a066b84be41bC001D9560de6f88e89e8E",
+      "chain": "ethereum_sepolia",
+      "deployment_block": 11613167,
+      "domain": "product",
+      "note": "DepositVaultBatcherConfidential. Batches confidential assets into the Flowdesk AUSD RWA Strategy vault. Deploy block 11613167.",
+      "owner": "0x974b27af6914F9A5976c777d840ff5F406F3f828",
+      "side": "deposit",
+      "source_verified": true,
+      "type": "vault_batcher",
+      "vault": "FLOWDESK_AUSD_RWA_VAULT",
+      "vault_address": "0xDbf85924729EB2924119f96DC52C7287507c97aF"
+    },
+    "FLOWDESK_AUSD_RWA_REDEEM_VAULT_BATCHER": {
+      "address": "0xD8a2981B5EA4c6c17277e8ce970fF9C91ba4D792",
+      "chain": "ethereum_sepolia",
+      "deployment_block": 11613110,
+      "domain": "product",
+      "note": "RedeemVaultBatcherConfidential. Batches confidential share redemptions from the Flowdesk AUSD RWA Strategy vault.",
+      "owner": "0x974b27af6914F9A5976c777d840ff5F406F3f828",
+      "side": "redeem",
+      "source_verified": true,
+      "type": "vault_batcher",
+      "vault": "FLOWDESK_AUSD_RWA_VAULT",
+      "vault_address": "0xDbf85924729EB2924119f96DC52C7287507c97aF"
+    },
+    "FLOWDESK_AUSD_RWA_VAULT": {
+      "address": "0xDbf85924729EB2924119f96DC52C7287507c97aF",
+      "chain": "ethereum_sepolia",
+      "deployment_block": 11612889,
+      "domain": "product",
+      "name": "Flowdesk AUSD RWA Strategy",
+      "note": "Morpho VaultV2 'Flowdesk AUSD RWA Strategy'. Its share token is the underlying of CONFIDENTIAL_FAUSDE.",
+      "source_verified": true,
+      "symbol": "fAUSDe",
+      "type": "erc4626_vault",
+      "underlying_token": "0xa9012a055bd4e0eDfF8Ce09f960291C09D5322dC"
+    },
+    "FLOWDESK_USDT_HIGH_YIELD_DEPOSIT_VAULT_BATCHER": {
+      "address": "0x58a699b4019DAd9b85C448510D0D3C5A59E090F6",
+      "chain": "ethereum_sepolia",
+      "deployment_block": 11613170,
+      "domain": "product",
+      "note": "DepositVaultBatcherConfidential. Batches confidential assets into the Flowdesk High Yield USDT vault. Deploy block 11613170.",
+      "owner": "0x974b27af6914F9A5976c777d840ff5F406F3f828",
+      "side": "deposit",
+      "source_verified": true,
+      "type": "vault_batcher",
+      "vault": "FLOWDESK_USDT_HIGH_YIELD_VAULT",
+      "vault_address": "0x24A3DB588181629f74d225C61625355d20B6cd1a"
+    },
+    "FLOWDESK_USDT_HIGH_YIELD_REDEEM_VAULT_BATCHER": {
+      "address": "0xD33f7b4a5132b6EB9dAc60fc13279F23828971F9",
+      "chain": "ethereum_sepolia",
+      "deployment_block": 11613113,
+      "domain": "product",
+      "note": "RedeemVaultBatcherConfidential. Batches confidential share redemptions from the Flowdesk High Yield USDT vault.",
+      "owner": "0x974b27af6914F9A5976c777d840ff5F406F3f828",
+      "side": "redeem",
+      "source_verified": true,
+      "type": "vault_batcher",
+      "vault": "FLOWDESK_USDT_HIGH_YIELD_VAULT",
+      "vault_address": "0x24A3DB588181629f74d225C61625355d20B6cd1a"
+    },
+    "FLOWDESK_USDT_HIGH_YIELD_VAULT": {
+      "address": "0x24A3DB588181629f74d225C61625355d20B6cd1a",
+      "chain": "ethereum_sepolia",
+      "deployment_block": 11612894,
+      "domain": "product",
+      "name": "Flowdesk High Yield USDT",
+      "note": "Morpho VaultV2 'Flowdesk High Yield USDT'. Its share token is the underlying of CONFIDENTIAL_FCUSDT.",
+      "source_verified": true,
+      "symbol": "fUSDTe",
+      "type": "erc4626_vault",
+      "underlying_token": "USDT_MOCK",
+      "underlying_token_address": "0xa7dA08FafDC9097Cc0E7D4f113A61e31d7e8e9b0"
+    },
+    "FLOWDESK_USDT_HIGH_YIELD_WHITELIST_SEND_ASSETS_GATE": {
+      "address": "0x2fe3C1173071A797b8e8bEfd03cB6E79b26e2Ac3",
+      "chain": "ethereum_sepolia",
+      "deployment_block": 11612898,
+      "domain": "product",
+      "note": "WhitelistSendAssetsGate on the Flowdesk High Yield USDT vault; allowlists its deposit batcher as the vault's depositor.",
+      "source_verified": true,
+      "type": "whitelist_gate",
+      "vault": "FLOWDESK_USDT_HIGH_YIELD_VAULT",
+      "vault_address": "0x24A3DB588181629f74d225C61625355d20B6cd1a"
+    },
+    "GATEWAY_CONFIG": {
+      "address": "0x94153006067B89399e059284f5a7Fe016940E332",
+      "chain": "gateway_testnet",
+      "domain": "protocol",
+      "owner": "GATEWAY_SAFE",
+      "owner_address": "0x3241b3A4036a356c5D7e36a432Da2B8e5739D9c9",
+      "type": "gateway_config"
+    },
+    "GATEWAY_SAFE": {
+      "address": "0x3241b3A4036a356c5D7e36a432Da2B8e5739D9c9",
+      "chain": "gateway_testnet",
+      "domain": "protocol",
+      "note": "Only partially verified on Blockscout because verification of transparent proxy is not supported.",
+      "threshold": 3,
+      "total_signers": 5,
+      "type": "gnosis_safe"
+    },
+    "GATEWAY_SAFE_L2_IMPLEM": {
+      "address": "0x43cdd2cCbeB38Eb62fDf54e17aFBabf450ebBB01",
+      "chain": "gateway_testnet",
+      "domain": "protocol",
+      "note": "This is not the proxy. The implementation is unique and can be reused for deploying new safes.",
+      "type": "safe_l2_implementation"
+    },
+    "GATEWAY_SAFE_PROXY_FACTORY": {
+      "address": "0xaa5f197a549685a2C4a088069aB5793d3887A090",
+      "chain": "gateway_testnet",
+      "domain": "protocol",
+      "note": "This is not the proxy. The proxy factory is unique and can be reused for deploying new safes.",
+      "type": "safe_proxy_factory"
+    },
+    "GAUNTLET_USDC_FRONTIER_DEPOSIT_VAULT_BATCHER": {
+      "address": "0x6e4e16009438B869D73991b415C2de103d7F1a66",
+      "chain": "ethereum_sepolia",
+      "deployment_block": 11613174,
+      "domain": "product",
+      "note": "DepositVaultBatcherConfidential. Batches confidential assets into the Gauntlet USDC Frontier vault. Deploy block 11613174.",
+      "owner": "0x974b27af6914F9A5976c777d840ff5F406F3f828",
+      "side": "deposit",
+      "source_verified": true,
+      "type": "vault_batcher",
+      "vault": "GAUNTLET_USDC_FRONTIER_VAULT",
+      "vault_address": "0xAbca19eaBB28E7Af4D4497916e3212E705Bbed59"
+    },
+    "GAUNTLET_USDC_FRONTIER_REDEEM_VAULT_BATCHER": {
+      "address": "0xDA5bF86A820cC74BFFadA78Fe8009932ced50F5d",
+      "chain": "ethereum_sepolia",
+      "deployment_block": 11613116,
+      "domain": "product",
+      "note": "RedeemVaultBatcherConfidential. Batches confidential share redemptions from the Gauntlet USDC Frontier vault.",
+      "owner": "0x974b27af6914F9A5976c777d840ff5F406F3f828",
+      "side": "redeem",
+      "source_verified": true,
+      "type": "vault_batcher",
+      "vault": "GAUNTLET_USDC_FRONTIER_VAULT",
+      "vault_address": "0xAbca19eaBB28E7Af4D4497916e3212E705Bbed59"
+    },
+    "GAUNTLET_USDC_FRONTIER_V2_DEPOSIT_VAULT_BATCHER": {
+      "address": "0x3bF788Df17883354e36ce484666AEDF480eC830E",
+      "chain": "ethereum_sepolia",
+      "deployment_block": 12126045,
+      "domain": "product",
+      "note": "Deposit vault batcher (erc4626). Batches confidential assets into the gauntlet-usdc-frontier-v2 vault. Deploy block 12126051.",
+      "side": "deposit",
+      "type": "vault_batcher",
+      "vault": "GAUNTLET_USDC_FRONTIER_VAULT",
+      "vault_address": "0xAbca19eaBB28E7Af4D4497916e3212E705Bbed59"
+    },
+    "GAUNTLET_USDC_FRONTIER_V2_REDEEM_VAULT_BATCHER": {
+      "address": "0x348c6057d679C5F6Fab034d38872E40394B06849",
+      "chain": "ethereum_sepolia",
+      "deployment_block": 12126051,
+      "domain": "product",
+      "note": "Redeem vault batcher (erc4626). Batches confidential share redemptions from the gauntlet-usdc-frontier-v2 vault.",
+      "side": "redeem",
+      "type": "vault_batcher",
+      "vault": "GAUNTLET_USDC_FRONTIER_VAULT",
+      "vault_address": "0xAbca19eaBB28E7Af4D4497916e3212E705Bbed59"
+    },
+    "GAUNTLET_USDC_FRONTIER_VAULT": {
+      "address": "0xAbca19eaBB28E7Af4D4497916e3212E705Bbed59",
+      "chain": "ethereum_sepolia",
+      "deployment_block": 11612903,
+      "domain": "product",
+      "name": "Gauntlet USDC Frontier",
+      "note": "Morpho VaultV2 'Gauntlet USDC Frontier'. Its share token is the underlying of CONFIDENTIAL_GAUNTLET_USDC_FRONTIER.",
+      "source_verified": true,
+      "symbol": "gtusdcf",
+      "type": "erc4626_vault",
+      "underlying_token": "USDC_MOCK",
+      "underlying_token_address": "0x9b5Cd13b8eFbB58Dc25A05CF411D8056058aDFfF"
+    },
+    "GOVERNANCE_OAPP_RECEIVER": {
+      "address": "0x998E9484Aa2a9Ae5B0C8a93B4bD2ea2a5C1B6fF0",
+      "chain": "gateway_testnet",
+      "delegate": "GATEWAY_SAFE",
+      "delegate_address": "0x3241b3A4036a356c5D7e36a432Da2B8e5739D9c9",
+      "domain": "protocol",
+      "owner": "GATEWAY_SAFE",
+      "owner_address": "0x3241b3A4036a356c5D7e36a432Da2B8e5739D9c9",
+      "type": "layerzero_oapp_receiver"
+    },
+    "GOVERNANCE_OAPP_SENDER_TO_GATEWAY": {
+      "address": "0x909692c2f4979ca3fa11B5859d499308A1ec4932",
+      "chain": "ethereum_sepolia",
+      "delegate": "PROTOCOL_DAO",
+      "delegate_address": "0x08e8a84c3c8c7cba165B1adcf67Ae4639eF84f52",
+      "domain": "protocol",
+      "note": "Sends governance messages from Sepolia to Gateway Testnet via LayerZero",
+      "owner": "PROTOCOL_DAO",
+      "owner_address": "0x08e8a84c3c8c7cba165B1adcf67Ae4639eF84f52",
+      "type": "layerzero_oapp_sender"
+    },
+    "HCU_LIMIT": {
+      "address": "0xa10998783c8CF88D886Bc30307e631D6686F0A22",
+      "chain": "ethereum_sepolia",
+      "domain": "protocol",
+      "type": "fhevm_hcu_limit"
+    },
+    "HOODI_OPERATOR_REWARDER_BLOCKSCAPE_COPROCESSOR": {
+      "address": "0x35a4A730911a9504b2E47DB130B211cA8452e2fb",
+      "chain": "ethereum_hoodi",
+      "domain": "protocol",
+      "operator": "blockscape",
+      "role": "coprocessor",
+      "type": "operator_rewarder"
+    },
+    "HOODI_OPERATOR_REWARDER_DFNS_KMS": {
+      "address": "0xA70BBDF02803e22f35Abc4EEd40752653B0236F0",
+      "chain": "ethereum_hoodi",
+      "domain": "protocol",
+      "operator": "dfns",
+      "role": "kms",
+      "type": "operator_rewarder"
+    },
+    "HOODI_OPERATOR_REWARDER_FIGMENT_KMS": {
+      "address": "0xB8feeB695247810A81BB0e2a32D3b1c01D8fE01A",
+      "chain": "ethereum_hoodi",
+      "domain": "protocol",
+      "operator": "figment",
+      "role": "kms",
+      "type": "operator_rewarder"
+    },
+    "HOODI_OPERATOR_REWARDER_ZAMA_COPROCESSOR": {
+      "address": "0xdBE943948D4970ed6f0527fDCdC2a01A58A530c9",
+      "chain": "ethereum_hoodi",
+      "domain": "protocol",
+      "operator": "zama",
+      "role": "coprocessor",
+      "type": "operator_rewarder"
+    },
+    "HOODI_OPERATOR_REWARDER_ZAMA_KMS": {
+      "address": "0x1F00Fdd750Aa2d627a370a66D71BfDb396540434",
+      "chain": "ethereum_hoodi",
+      "domain": "protocol",
+      "operator": "zama",
+      "role": "kms",
+      "type": "operator_rewarder"
+    },
+    "HOODI_OPERATOR_STAKING_BLOCKSCAPE_COPROCESSOR": {
+      "address": "0xD86AE01b0c578D93fB89F0d181E8189B5c463cFE",
+      "chain": "ethereum_hoodi",
+      "domain": "protocol",
+      "operator": "blockscape",
+      "role": "coprocessor",
+      "type": "operator_staking"
+    },
+    "HOODI_OPERATOR_STAKING_DFNS_KMS": {
+      "address": "0x5278AB58212949C60A8EEEf1E3cBb7bc6588d7b9",
+      "chain": "ethereum_hoodi",
+      "domain": "protocol",
+      "operator": "dfns",
+      "role": "kms",
+      "type": "operator_staking"
+    },
+    "HOODI_OPERATOR_STAKING_FIGMENT_KMS": {
+      "address": "0x6570756591Ed9351D0D53D840D3e8F321887F4Fa",
+      "chain": "ethereum_hoodi",
+      "domain": "protocol",
+      "operator": "figment",
+      "role": "kms",
+      "type": "operator_staking"
+    },
+    "HOODI_OPERATOR_STAKING_ZAMA_COPROCESSOR": {
+      "address": "0xC1Ba8ed5c9bFE4E1d185D81ddCa1EDF999E45107",
+      "chain": "ethereum_hoodi",
+      "domain": "protocol",
+      "operator": "zama",
+      "role": "coprocessor",
+      "type": "operator_staking"
+    },
+    "HOODI_OPERATOR_STAKING_ZAMA_KMS": {
+      "address": "0xbFb717A712aC94204aE9E7049332641f3332C82f",
+      "chain": "ethereum_hoodi",
+      "domain": "protocol",
+      "operator": "zama",
+      "role": "kms",
+      "type": "operator_staking"
+    },
+    "HOODI_PROTOCOL_STAKING_COPROCESSOR": {
+      "address": "0xe41B550CA6F01b756926Be7D593c9F266Cae6221",
+      "chain": "ethereum_hoodi",
+      "cooldown_period": "3 minutes",
+      "domain": "protocol",
+      "owner": "0x998301B557b9f2B27cb4f2CB16035e6f4b09EACf",
+      "reward_rate": "10.46 tok/s",
+      "role": "coprocessor",
+      "type": "protocol_staking"
+    },
+    "HOODI_PROTOCOL_STAKING_KMS": {
+      "address": "0xB6CE80007422D411825a712e522AE1dcA2746033",
+      "chain": "ethereum_hoodi",
+      "cooldown_period": "3 minutes",
+      "domain": "protocol",
+      "owner": "0x998301B557b9f2B27cb4f2CB16035e6f4b09EACf",
+      "reward_rate": "10.46 tok/s",
+      "role": "kms",
+      "type": "protocol_staking"
+    },
+    "HOODI_ZAMA_STAKING_MOCK": {
+      "address": "0x58713Eca04e01114480b30bE8Ca0d8838F342a55",
+      "chain": "ethereum_hoodi",
+      "domain": "protocol",
+      "note": "Mintable mock ERC20 for staking contract testing. Symbol: ZAMAMock. Public mint capped at 1M/call; ProtocolStaking contracts hold MINTER_ROLE for reward payouts.",
+      "type": "erc20"
+    },
+    "INPUT_VERIFICATION": {
+      "address": "0x483b9dE06E4E4C7D35CCf5837A1668487406D955",
+      "chain": "gateway_testnet",
+      "domain": "protocol",
+      "type": "gateway_input_verification"
+    },
+    "INPUT_VERIFIER": {
+      "address": "0xBBC1fFCdc7C316aAAd72E807D9b0272BE8F84DA0",
+      "chain": "ethereum_sepolia",
+      "domain": "protocol",
+      "type": "fhevm_verifier"
+    },
+    "KMS_GENERATION": {
+      "address": "0x5779Ac320BbDB267Cc4d1b77195a203F926bBC60",
+      "chain": "gateway_testnet",
+      "domain": "protocol",
+      "type": "gateway_kms_generation"
+    },
+    "KMS_GENERATION_HOST": {
+      "address": "0x77389113d7000EcBCfc2bDed57202f5f46109934",
+      "chain": "ethereum_sepolia",
+      "domain": "protocol",
+      "type": "fhevm_kms_generation"
+    },
+    "KMS_VERIFIER": {
+      "address": "0xbE0E383937d564D7FF0BC3b46c51f0bF8d5C311A",
+      "chain": "ethereum_sepolia",
+      "domain": "protocol",
+      "type": "fhevm_kms_verifier"
+    },
+    "MULTICHAIN_ACL": {
+      "address": "0xe877cA18d8Ea5490e9256e4B28414320726a8c3c",
+      "chain": "gateway_testnet",
+      "domain": "protocol",
+      "type": "gateway_multichain_acl"
+    },
+    "OPERATOR_REWARDER_ARTIFACT_COPROCESSOR": {
+      "address": "0x48D05E4edEC0496aF2DcA87cC478fD634358AaD9",
+      "chain": "ethereum_sepolia",
+      "domain": "protocol",
+      "operator": "artifact",
+      "role": "coprocessor",
+      "type": "operator_rewarder"
+    },
+    "OPERATOR_REWARDER_BLOCKSCAPE_COPROCESSOR": {
+      "address": "0x39c5DE7A3eB8Ac69e0737F870a57c4aa509Abd88",
+      "chain": "ethereum_sepolia",
+      "domain": "protocol",
+      "operator": "blockscape",
+      "role": "coprocessor",
+      "type": "operator_rewarder"
+    },
+    "OPERATOR_REWARDER_CONDUIT_KMS": {
+      "address": "0x59d75AC4Ace54a2c31ca5E1c830F174333E00daf",
+      "chain": "ethereum_sepolia",
+      "domain": "protocol",
+      "operator": "conduit",
+      "role": "kms",
+      "type": "operator_rewarder"
+    },
+    "OPERATOR_REWARDER_DFNS_KMS": {
+      "address": "0x9beA3550C355640ce9A6805eDE5Ef4B4242fe2f1",
+      "chain": "ethereum_sepolia",
+      "domain": "protocol",
+      "operator": "dfns",
+      "role": "kms",
+      "type": "operator_rewarder"
+    },
+    "OPERATOR_REWARDER_ETHERSCAN_KMS": {
+      "address": "0xa0F333e8478f092C83F512d8684697b8402A13AA",
+      "chain": "ethereum_sepolia",
+      "domain": "protocol",
+      "operator": "etherscan",
+      "role": "kms",
+      "type": "operator_rewarder"
+    },
+    "OPERATOR_REWARDER_FIGMENT_KMS": {
+      "address": "0xBA07aC6121639C00307Fb7b869eB6C28C7dDc2A5",
+      "chain": "ethereum_sepolia",
+      "domain": "protocol",
+      "operator": "figment",
+      "role": "kms",
+      "type": "operator_rewarder"
+    },
+    "OPERATOR_REWARDER_FIREBLOCKS_KMS": {
+      "address": "0xDDE05a52a91E060A2912f41A3020fB8a64fB6898",
+      "chain": "ethereum_sepolia",
+      "domain": "protocol",
+      "operator": "fireblocks",
+      "role": "kms",
+      "type": "operator_rewarder"
+    },
+    "OPERATOR_REWARDER_INFSTONES_KMS": {
+      "address": "0x84e4aEd40682854804980F0CeDE22021b2332DdD",
+      "chain": "ethereum_sepolia",
+      "domain": "protocol",
+      "operator": "infstones",
+      "role": "kms",
+      "type": "operator_rewarder"
+    },
+    "OPERATOR_REWARDER_LAYERZERO_KMS": {
+      "address": "0x8552cFd15Ac9BEB27B32265C842D0d7dE1Ea6907",
+      "chain": "ethereum_sepolia",
+      "domain": "protocol",
+      "operator": "layerzero",
+      "role": "kms",
+      "type": "operator_rewarder"
+    },
+    "OPERATOR_REWARDER_LEDGER_KMS": {
+      "address": "0x4e69A50244FD864DD92a4D4C0279Bd5A19BA3674",
+      "chain": "ethereum_sepolia",
+      "domain": "protocol",
+      "operator": "ledger",
+      "role": "kms",
+      "type": "operator_rewarder"
+    },
+    "OPERATOR_REWARDER_LUGANODES_COPROCESSOR": {
+      "address": "0x54C96af59cE8dc776D10E906F6C6d65dBaA6b8a3",
+      "chain": "ethereum_sepolia",
+      "domain": "protocol",
+      "operator": "luganodes",
+      "role": "coprocessor",
+      "type": "operator_rewarder"
+    },
+    "OPERATOR_REWARDER_OMAKASE_KMS": {
+      "address": "0x0FA63Dd6a545fA3aAdb089232B8b498434393C7e",
+      "chain": "ethereum_sepolia",
+      "domain": "protocol",
+      "operator": "omakase",
+      "role": "kms",
+      "type": "operator_rewarder"
+    },
+    "OPERATOR_REWARDER_OPENZEPPELIN_KMS": {
+      "address": "0x515089940Cd2202D1eE49ee6F5f99DF598D21109",
+      "chain": "ethereum_sepolia",
+      "domain": "protocol",
+      "operator": "openzeppelin",
+      "role": "kms",
+      "type": "operator_rewarder"
+    },
+    "OPERATOR_REWARDER_P2P_COPROCESSOR": {
+      "address": "0xdDb13f5266474cCbeA7C5d45D140Ce9cc45F2527",
+      "chain": "ethereum_sepolia",
+      "domain": "protocol",
+      "operator": "p2p",
+      "role": "coprocessor",
+      "type": "operator_rewarder"
+    },
+    "OPERATOR_REWARDER_STAKE_CAPITAL_KMS": {
+      "address": "0xF10e5A61062f224837C199E98D362FA81F4211f6",
+      "chain": "ethereum_sepolia",
+      "domain": "protocol",
+      "operator": "stake_capital",
+      "role": "kms",
+      "type": "operator_rewarder"
+    },
+    "OPERATOR_REWARDER_UNIT410_KMS": {
+      "address": "0xE15e37219B8e468BF2174Da83925437f462c2506",
+      "chain": "ethereum_sepolia",
+      "domain": "protocol",
+      "operator": "unit410",
+      "role": "kms",
+      "type": "operator_rewarder"
+    },
+    "OPERATOR_REWARDER_ZAMA_COPROCESSOR": {
+      "address": "0xb58b77b140d6618f46B8115Cd3C10D856b3c7780",
+      "chain": "ethereum_sepolia",
+      "domain": "protocol",
+      "operator": "zama",
+      "role": "coprocessor",
+      "type": "operator_rewarder"
+    },
+    "OPERATOR_REWARDER_ZAMA_KMS": {
+      "address": "0x458E9C3e87CF8fE7FCbD418e8C0AE9D09E581ad3",
+      "chain": "ethereum_sepolia",
+      "domain": "protocol",
+      "operator": "zama",
+      "role": "kms",
+      "type": "operator_rewarder"
+    },
+    "OPERATOR_STAKING_ARTIFACT_COPROCESSOR": {
+      "address": "0x98B50c22245994360Ecf1F695a7383A3f983AeF4",
+      "chain": "ethereum_sepolia",
+      "domain": "protocol",
+      "operator": "artifact",
+      "role": "coprocessor",
+      "type": "operator_staking"
+    },
+    "OPERATOR_STAKING_BLOCKSCAPE_COPROCESSOR": {
+      "address": "0xd32b8E13D9e9733f21068168637e68131122C212",
+      "chain": "ethereum_sepolia",
+      "domain": "protocol",
+      "operator": "blockscape",
+      "role": "coprocessor",
+      "type": "operator_staking"
+    },
+    "OPERATOR_STAKING_CONDUIT_KMS": {
+      "address": "0xd6C131CD3c1243934658781a9F7A2CBd1E40f6bF",
+      "chain": "ethereum_sepolia",
+      "domain": "protocol",
+      "operator": "conduit",
+      "role": "kms",
+      "type": "operator_staking"
+    },
+    "OPERATOR_STAKING_DFNS_KMS": {
+      "address": "0x8e0bFD7736E9628E2179fB98d44223eF9840fBC7",
+      "chain": "ethereum_sepolia",
+      "domain": "protocol",
+      "operator": "dfns",
+      "role": "kms",
+      "type": "operator_staking"
+    },
+    "OPERATOR_STAKING_ETHERSCAN_KMS": {
+      "address": "0xDF3f304c291466F21BB711d00E48a0d9AD9D64aF",
+      "chain": "ethereum_sepolia",
+      "domain": "protocol",
+      "operator": "etherscan",
+      "role": "kms",
+      "type": "operator_staking"
+    },
+    "OPERATOR_STAKING_FIGMENT_KMS": {
+      "address": "0x1a5f6C8FFdd869b30FFC73cC9424025829aCad04",
+      "chain": "ethereum_sepolia",
+      "domain": "protocol",
+      "operator": "figment",
+      "role": "kms",
+      "type": "operator_staking"
+    },
+    "OPERATOR_STAKING_FIREBLOCKS_KMS": {
+      "address": "0xe85765700Ef107E94fd57FbF1D1863ff87a2948D",
+      "chain": "ethereum_sepolia",
+      "domain": "protocol",
+      "operator": "fireblocks",
+      "role": "kms",
+      "type": "operator_staking"
+    },
+    "OPERATOR_STAKING_INFSTONES_KMS": {
+      "address": "0x5F1310b6E8F7DcC24A9A6F74229cf66EE075d4D6",
+      "chain": "ethereum_sepolia",
+      "domain": "protocol",
+      "operator": "infstones",
+      "role": "kms",
+      "type": "operator_staking"
+    },
+    "OPERATOR_STAKING_LAYERZERO_KMS": {
+      "address": "0x6c12eB5d89E6f89399610C7b3Efca40671E82F06",
+      "chain": "ethereum_sepolia",
+      "domain": "protocol",
+      "operator": "layerzero",
+      "role": "kms",
+      "type": "operator_staking"
+    },
+    "OPERATOR_STAKING_LEDGER_KMS": {
+      "address": "0xe52419533D0322a57d6db28d32463aa6717FeA3c",
+      "chain": "ethereum_sepolia",
+      "domain": "protocol",
+      "operator": "ledger",
+      "role": "kms",
+      "type": "operator_staking"
+    },
+    "OPERATOR_STAKING_LUGANODES_COPROCESSOR": {
+      "address": "0xe89d9ca0579F19B77af04b201E73A26CECA07600",
+      "chain": "ethereum_sepolia",
+      "domain": "protocol",
+      "operator": "luganodes",
+      "role": "coprocessor",
+      "type": "operator_staking"
+    },
+    "OPERATOR_STAKING_OMAKASE_KMS": {
+      "address": "0xb1A7026C28cB91604FB7B1669f060aB74A30c255",
+      "chain": "ethereum_sepolia",
+      "domain": "protocol",
+      "operator": "omakase",
+      "role": "kms",
+      "type": "operator_staking"
+    },
+    "OPERATOR_STAKING_OPENZEPPELIN_KMS": {
+      "address": "0x76427A3830295406d4aBae5b4754749048f58098",
+      "chain": "ethereum_sepolia",
+      "domain": "protocol",
+      "operator": "openzeppelin",
+      "role": "kms",
+      "type": "operator_staking"
+    },
+    "OPERATOR_STAKING_P2P_COPROCESSOR": {
+      "address": "0x419Bcec8A8B60688AC7EfeFECC5f83E922191b2A",
+      "chain": "ethereum_sepolia",
+      "domain": "protocol",
+      "operator": "p2p",
+      "role": "coprocessor",
+      "type": "operator_staking"
+    },
+    "OPERATOR_STAKING_STAKE_CAPITAL_KMS": {
+      "address": "0xdd0a1B86C8bf653e5bA575bE81bBD733E59803Ae",
+      "chain": "ethereum_sepolia",
+      "domain": "protocol",
+      "operator": "stake_capital",
+      "role": "kms",
+      "type": "operator_staking"
+    },
+    "OPERATOR_STAKING_UNIT410_KMS": {
+      "address": "0xFcC6F9cA8CC4A491B05306D57374a3F6c1f52484",
+      "chain": "ethereum_sepolia",
+      "domain": "protocol",
+      "operator": "unit410",
+      "role": "kms",
+      "type": "operator_staking"
+    },
+    "OPERATOR_STAKING_ZAMA_COPROCESSOR": {
+      "address": "0x1504646d2e4F924db4c6D6F8e42713e5492604ce",
+      "chain": "ethereum_sepolia",
+      "domain": "protocol",
+      "operator": "zama",
+      "role": "coprocessor",
+      "type": "operator_staking"
+    },
+    "OPERATOR_STAKING_ZAMA_KMS": {
+      "address": "0x454D1738C8eD25C744aF01730EE39a27B683A246",
+      "chain": "ethereum_sepolia",
+      "domain": "protocol",
+      "operator": "zama",
+      "role": "kms",
+      "type": "operator_staking"
+    },
+    "PAUSER_SET_GATEWAY": {
+      "address": "0x057dC9855536470A6D8C21d075bA17EA062A5dE7",
+      "chain": "gateway_testnet",
+      "deployment_block": 977,
+      "domain": "protocol",
+      "owner": "GATEWAY_SAFE",
+      "owner_address": "0x3241b3A4036a356c5D7e36a432Da2B8e5739D9c9",
+      "type": "pauser_set"
+    },
+    "PAUSER_SET_HOST": {
+      "address": "0xc62392B4100a1bD45AbDBf91E70f1E4349402b46",
+      "chain": "ethereum_sepolia",
+      "deployment_block": 9465271,
+      "domain": "protocol",
+      "owner": "PROTOCOL_DAO",
+      "owner_address": "0x08e8a84c3c8c7cba165B1adcf67Ae4639eF84f52",
+      "type": "pauser_set"
+    },
+    "PAUSER_SET_WRAPPER": {
+      "address": "0xEd03Be6711787f3068885137723504a075514040",
+      "chain": "ethereum_sepolia",
+      "domain": "protocol",
+      "type": "pauser_set_wrapper"
+    },
+    "PROTOCOL_CONFIG": {
+      "address": "0x51f9AFBc89Ea792e1a21a12AB802ab58D4dbee83",
+      "chain": "ethereum_sepolia",
+      "domain": "protocol",
+      "type": "fhevm_protocol_config"
+    },
+    "PROTOCOL_DAO": {
+      "address": "0x08e8a84c3c8c7cba165B1adcf67Ae4639eF84f52",
+      "app": "https://app.aragon.org/dao/ethereum-sepolia/0x08e8a84c3c8c7cba165B1adcf67Ae4639eF84f52/",
+      "chain": "ethereum_sepolia",
+      "domain": "protocol",
+      "note": "Primary Aragon governance DAO on Sepolia",
+      "type": "aragon_dao"
+    },
+    "PROTOCOL_FEES_BURNER": {
+      "address": "0xFda98943FB461310A5d26769606D302Ea89890e3",
+      "chain": "ethereum_sepolia",
+      "domain": "protocol",
+      "note": "Burns protocol fees collected on Sepolia",
+      "type": "protocol_fees_burner"
+    },
+    "PROTOCOL_PAYMENT": {
+      "address": "0xAA1d9D4927A62f842F0DE5AD6b8dFDB074Fa62f2",
+      "chain": "gateway_testnet",
+      "domain": "protocol",
+      "type": "gateway_protocol_payment"
+    },
+    "PROTOCOL_STAKING_COPROCESSOR": {
+      "address": "0xc22E393D2A1C1BD65c88d34a3bE4DD77e8952E71",
+      "chain": "ethereum_sepolia",
+      "cooldown_period": "3 minutes",
+      "domain": "protocol",
+      "owner": "PROTOCOL_DAO",
+      "owner_address": "0x08e8a84c3c8c7cba165B1adcf67Ae4639eF84f52",
+      "reward_rate": "6.97 tok/s",
+      "role": "coprocessor",
+      "type": "protocol_staking"
+    },
+    "PROTOCOL_STAKING_KMS": {
+      "address": "0x0309b4308A6AC121B9b3A960aC7Bc9bd8256cf38",
+      "chain": "ethereum_sepolia",
+      "cooldown_period": "3 minutes",
+      "domain": "protocol",
+      "owner": "PROTOCOL_DAO",
+      "owner_address": "0x08e8a84c3c8c7cba165B1adcf67Ae4639eF84f52",
+      "reward_rate": "10.46 tok/s",
+      "role": "kms",
+      "type": "protocol_staking"
+    },
+    "ROCKAWAYX_USDC_HIGH_YIELD_DEPOSIT_VAULT_BATCHER": {
+      "address": "0x6d05867023B804760616728F7C761BD5F9ad9545",
+      "chain": "ethereum_sepolia",
+      "deployment_block": 11613178,
+      "domain": "product",
+      "note": "DepositVaultBatcherConfidential. Batches confidential assets into the RockawayX USDC Yield vault. Deploy block 11613178.",
+      "owner": "0x974b27af6914F9A5976c777d840ff5F406F3f828",
+      "side": "deposit",
+      "source_verified": true,
+      "type": "vault_batcher",
+      "vault": "ROCKAWAYX_USDC_HIGH_YIELD_VAULT",
+      "vault_address": "0x22ecd6Ff385BAA1728ac8F43B4C4bdaEF3B6D2A7"
+    },
+    "ROCKAWAYX_USDC_HIGH_YIELD_REDEEM_VAULT_BATCHER": {
+      "address": "0x63aC66266e435BB859D932080dc00FFE6e4DDE8e",
+      "chain": "ethereum_sepolia",
+      "deployment_block": 11613119,
+      "domain": "product",
+      "note": "RedeemVaultBatcherConfidential. Batches confidential share redemptions from the RockawayX USDC Yield vault.",
+      "owner": "0x974b27af6914F9A5976c777d840ff5F406F3f828",
+      "side": "redeem",
+      "source_verified": true,
+      "type": "vault_batcher",
+      "vault": "ROCKAWAYX_USDC_HIGH_YIELD_VAULT",
+      "vault_address": "0x22ecd6Ff385BAA1728ac8F43B4C4bdaEF3B6D2A7"
+    },
+    "ROCKAWAYX_USDC_HIGH_YIELD_VAULT": {
+      "address": "0x22ecd6Ff385BAA1728ac8F43B4C4bdaEF3B6D2A7",
+      "chain": "ethereum_sepolia",
+      "deployment_block": 11612909,
+      "domain": "product",
+      "name": "RockawayX USDC Yield",
+      "note": "Morpho VaultV2 'RockawayX USDC Yield'. Its share token is the underlying of CONFIDENTIAL_ROXUSDCY.",
+      "source_verified": true,
+      "symbol": "roxUSDCy",
+      "type": "erc4626_vault",
+      "underlying_token": "USDC_MOCK",
+      "underlying_token_address": "0x9b5Cd13b8eFbB58Dc25A05CF411D8056058aDFfF"
+    },
+    "ROCKAWAYX_USDC_RWA_DEPOSIT_VAULT_BATCHER": {
+      "address": "0x7e07bBa1BC4BD2558D28aE58201652E1c75B8f29",
+      "chain": "ethereum_sepolia",
+      "deployment_block": 11613181,
+      "domain": "product",
+      "note": "DepositVaultBatcherConfidential. Batches confidential assets into the RockawayX RWA Strategy vault. Deploy block 11613181.",
+      "owner": "0x974b27af6914F9A5976c777d840ff5F406F3f828",
+      "side": "deposit",
+      "source_verified": true,
+      "type": "vault_batcher",
+      "vault": "ROCKAWAYX_USDC_RWA_VAULT",
+      "vault_address": "0x94D71dfaD007C2F5e9E9340ae72703222489c430"
+    },
+    "ROCKAWAYX_USDC_RWA_REDEEM_VAULT_BATCHER": {
+      "address": "0x6319017ee3b68139C1F4DaE4AE789348C5D74fA1",
+      "chain": "ethereum_sepolia",
+      "deployment_block": 11613122,
+      "domain": "product",
+      "note": "RedeemVaultBatcherConfidential. Batches confidential share redemptions from the RockawayX RWA Strategy vault.",
+      "owner": "0x974b27af6914F9A5976c777d840ff5F406F3f828",
+      "side": "redeem",
+      "source_verified": true,
+      "type": "vault_batcher",
+      "vault": "ROCKAWAYX_USDC_RWA_VAULT",
+      "vault_address": "0x94D71dfaD007C2F5e9E9340ae72703222489c430"
+    },
+    "ROCKAWAYX_USDC_RWA_VAULT": {
+      "address": "0x94D71dfaD007C2F5e9E9340ae72703222489c430",
+      "chain": "ethereum_sepolia",
+      "deployment_block": 11612914,
+      "domain": "product",
+      "name": "RockawayX RWA Strategy",
+      "note": "Morpho VaultV2 'RockawayX RWA Strategy'. Its share token is the underlying of CONFIDENTIAL_ROXCUSDC.",
+      "source_verified": true,
+      "symbol": "roxUSDCr",
+      "type": "erc4626_vault",
+      "underlying_token": "USDC_MOCK",
+      "underlying_token_address": "0x9b5Cd13b8eFbB58Dc25A05CF411D8056058aDFfF"
+    },
+    "ROCKAWAYX_USDC_RWA_WHITELIST_SEND_ASSETS_GATE": {
+      "address": "0xAA6B44CCFcd20c1E682aB4cf2b4d01789C14f151",
+      "chain": "ethereum_sepolia",
+      "deployment_block": 11612918,
+      "domain": "product",
+      "note": "WhitelistSendAssetsGate on the RockawayX RWA Strategy vault; allowlists its deposit batcher as the vault's depositor.",
+      "source_verified": true,
+      "type": "whitelist_gate",
+      "vault": "ROCKAWAYX_USDC_RWA_VAULT",
+      "vault_address": "0x94D71dfaD007C2F5e9E9340ae72703222489c430"
+    },
+    "SETUP_MULTISIG": {
+      "address": "0x6d5521B3B0b8E36F6942EAF3fc62bB9e096a6f9a",
+      "chain": "ethereum_sepolia",
+      "domain": "protocol",
+      "note": "Has execution permission on PROTOCOL_DAO.",
+      "threshold": 3,
+      "total_signers": 5,
+      "type": "aragon_multisig_plugin"
+    },
+    "STEAKHOUSE_CONFIDENTIAL_PRIME_USDC_DEPOSIT_VAULT_BATCHER": {
+      "address": "0xF66Fc55060DF981449Fa746e8F58bD003370bE28",
+      "chain": "ethereum_sepolia",
+      "deployment_block": 11613191,
+      "domain": "product",
+      "note": "DepositVaultBatcherConfidential. Batches confidential assets into the Steakhouse Confidential Prime USDC vault. Deploy block 11613191.",
+      "owner": "0x974b27af6914F9A5976c777d840ff5F406F3f828",
+      "side": "deposit",
+      "source_verified": true,
+      "type": "vault_batcher",
+      "vault": "STEAKHOUSE_CONFIDENTIAL_PRIME_USDC_VAULT",
+      "vault_address": "0x3DEcCf4D7C98B573faBA29f695CA06f568E2801f"
+    },
+    "STEAKHOUSE_CONFIDENTIAL_PRIME_USDC_REDEEM_VAULT_BATCHER": {
+      "address": "0x9f3cF93246cBf333C6BE65fb7277724eC0c38543",
+      "chain": "ethereum_sepolia",
+      "deployment_block": 11613131,
+      "domain": "product",
+      "note": "RedeemVaultBatcherConfidential. Batches confidential share redemptions from the Steakhouse Confidential Prime USDC vault.",
+      "owner": "0x974b27af6914F9A5976c777d840ff5F406F3f828",
+      "side": "redeem",
+      "source_verified": true,
+      "type": "vault_batcher",
+      "vault": "STEAKHOUSE_CONFIDENTIAL_PRIME_USDC_VAULT",
+      "vault_address": "0x3DEcCf4D7C98B573faBA29f695CA06f568E2801f"
+    },
+    "STEAKHOUSE_CONFIDENTIAL_PRIME_USDC_VAULT": {
+      "address": "0x3DEcCf4D7C98B573faBA29f695CA06f568E2801f",
+      "chain": "ethereum_sepolia",
+      "deployment_block": 11612818,
+      "domain": "product",
+      "name": "Steakhouse Confidential Prime USDC",
+      "note": "Morpho VaultV2 'Steakhouse Confidential Prime USDC'. Its share token is the underlying of CONFIDENTIAL_STEAKCUSDC.",
+      "source_verified": true,
+      "symbol": "steakcUSDC",
+      "type": "erc4626_vault",
+      "underlying_token": "USDC_MOCK",
+      "underlying_token_address": "0x9b5Cd13b8eFbB58Dc25A05CF411D8056058aDFfF"
+    },
+    "STEAKHOUSE_CONFIDENTIAL_PRIME_USDC_WHITELIST_SEND_ASSETS_GATE": {
+      "address": "0x74050Fb3dC7D3c427862Cb3d5bbE0D3Df0c1678d",
+      "chain": "ethereum_sepolia",
+      "deployment_block": 11612822,
+      "domain": "product",
+      "note": "WhitelistSendAssetsGate on the Steakhouse Confidential Prime USDC vault; allowlists its deposit batcher as the vault's depositor.",
+      "source_verified": true,
+      "type": "whitelist_gate",
+      "vault": "STEAKHOUSE_CONFIDENTIAL_PRIME_USDC_VAULT",
+      "vault_address": "0x3DEcCf4D7C98B573faBA29f695CA06f568E2801f"
+    },
+    "STEAKHOUSE_TGBP_DEPOSIT_VAULT_BATCHER": {
+      "address": "0xd12d907611f4ACb9F6C84bCac8539b5aDbd1Ac78",
+      "chain": "ethereum_sepolia",
+      "deployment_block": 11613185,
+      "domain": "product",
+      "note": "DepositVaultBatcherConfidential. Batches confidential assets into the Steakhouse tGBP vault. Deploy block 11613185.",
+      "owner": "0x974b27af6914F9A5976c777d840ff5F406F3f828",
+      "side": "deposit",
+      "source_verified": true,
+      "type": "vault_batcher",
+      "vault": "STEAKHOUSE_TGBP_VAULT",
+      "vault_address": "0xeA496D703b5AAeD1fb090C9A93A02499745E5A9A"
+    },
+    "STEAKHOUSE_TGBP_REDEEM_VAULT_BATCHER": {
+      "address": "0xFA57F75d2861D0e425D91e2a9fB4B7D156D19396",
+      "chain": "ethereum_sepolia",
+      "deployment_block": 11613125,
+      "domain": "product",
+      "note": "RedeemVaultBatcherConfidential. Batches confidential share redemptions from the Steakhouse tGBP vault.",
+      "owner": "0x974b27af6914F9A5976c777d840ff5F406F3f828",
+      "side": "redeem",
+      "source_verified": true,
+      "type": "vault_batcher",
+      "vault": "STEAKHOUSE_TGBP_VAULT",
+      "vault_address": "0xeA496D703b5AAeD1fb090C9A93A02499745E5A9A"
+    },
+    "STEAKHOUSE_TGBP_VAULT": {
+      "address": "0xeA496D703b5AAeD1fb090C9A93A02499745E5A9A",
+      "chain": "ethereum_sepolia",
+      "deployment_block": 11612843,
+      "domain": "product",
+      "name": "Steakhouse tGBP",
+      "note": "Morpho VaultV2 'Steakhouse tGBP'. Its share token is the underlying of CONFIDENTIAL_BBQTGBP.",
+      "source_verified": true,
+      "symbol": "bbqTGBP",
+      "type": "erc4626_vault",
+      "underlying_token": "TGBP",
+      "underlying_token_address": "0xf6Ef9ADB61A48E29E36bc873070A46A3D2667ff3"
+    },
+    "STEAKHOUSE_USDC_HIGH_YIELD_DEPOSIT_VAULT_BATCHER": {
+      "address": "0x5964855395836727Cf62E32d534B54Ccd855eB03",
+      "chain": "ethereum_sepolia",
+      "deployment_block": 11613188,
+      "domain": "product",
+      "note": "DepositVaultBatcherConfidential. Batches confidential assets into the Steakhouse High Yield USDC vault. Deploy block 11613188.",
+      "owner": "0x974b27af6914F9A5976c777d840ff5F406F3f828",
+      "side": "deposit",
+      "source_verified": true,
+      "type": "vault_batcher",
+      "vault": "STEAKHOUSE_USDC_HIGH_YIELD_VAULT",
+      "vault_address": "0x8c309e5F28CA7fAdE124ac2436F8d476bd6C6f74"
+    },
+    "STEAKHOUSE_USDC_HIGH_YIELD_REDEEM_VAULT_BATCHER": {
+      "address": "0xd06F2a95A810F25745f9dCC1EBb8755877A81726",
+      "chain": "ethereum_sepolia",
+      "deployment_block": 11613128,
+      "domain": "product",
+      "note": "RedeemVaultBatcherConfidential. Batches confidential share redemptions from the Steakhouse High Yield USDC vault.",
+      "owner": "0x974b27af6914F9A5976c777d840ff5F406F3f828",
+      "side": "redeem",
+      "source_verified": true,
+      "type": "vault_batcher",
+      "vault": "STEAKHOUSE_USDC_HIGH_YIELD_VAULT",
+      "vault_address": "0x8c309e5F28CA7fAdE124ac2436F8d476bd6C6f74"
+    },
+    "STEAKHOUSE_USDC_HIGH_YIELD_VAULT": {
+      "address": "0x8c309e5F28CA7fAdE124ac2436F8d476bd6C6f74",
+      "chain": "ethereum_sepolia",
+      "deployment_block": 11612828,
+      "domain": "product",
+      "name": "Steakhouse High Yield USDC",
+      "note": "Morpho VaultV2 'Steakhouse High Yield USDC'. Its share token is the underlying of CONFIDENTIAL_BBQUSDC.",
+      "source_verified": true,
+      "symbol": "bbqUSDC",
+      "type": "erc4626_vault",
+      "underlying_token": "USDC_MOCK",
+      "underlying_token_address": "0x9b5Cd13b8eFbB58Dc25A05CF411D8056058aDFfF"
+    },
+    "STEAKHOUSE_USDT_HIGH_YIELD_DEPOSIT_VAULT_BATCHER": {
+      "address": "0x94366Be3557b4e2E2e842071888A3168C671EA6E",
+      "chain": "ethereum_sepolia",
+      "deployment_block": 11613195,
+      "domain": "product",
+      "note": "DepositVaultBatcherConfidential. Batches confidential assets into the Steakhouse High Yield USDT vault. Deploy block 11613195.",
+      "owner": "0x974b27af6914F9A5976c777d840ff5F406F3f828",
+      "side": "deposit",
+      "source_verified": true,
+      "type": "vault_batcher",
+      "vault": "STEAKHOUSE_USDT_HIGH_YIELD_VAULT",
+      "vault_address": "0x1679949B5a13D8DC7d4256F073F6a9b2715021e1"
+    },
+    "STEAKHOUSE_USDT_HIGH_YIELD_REDEEM_VAULT_BATCHER": {
+      "address": "0x3cA6d36f42c9DAd404f68FA1e2842BEd2C4B0395",
+      "chain": "ethereum_sepolia",
+      "deployment_block": 11613134,
+      "domain": "product",
+      "note": "RedeemVaultBatcherConfidential. Batches confidential share redemptions from the Steakhouse High Yield USDT vault.",
+      "owner": "0x974b27af6914F9A5976c777d840ff5F406F3f828",
+      "side": "redeem",
+      "source_verified": true,
+      "type": "vault_batcher",
+      "vault": "STEAKHOUSE_USDT_HIGH_YIELD_VAULT",
+      "vault_address": "0x1679949B5a13D8DC7d4256F073F6a9b2715021e1"
+    },
+    "STEAKHOUSE_USDT_HIGH_YIELD_VAULT": {
+      "address": "0x1679949B5a13D8DC7d4256F073F6a9b2715021e1",
+      "chain": "ethereum_sepolia",
+      "deployment_block": 11612838,
+      "domain": "product",
+      "name": "Steakhouse High Yield USDT",
+      "note": "Morpho VaultV2 'Steakhouse High Yield USDT'. Its share token is the underlying of CONFIDENTIAL_BBQUSDT.",
+      "source_verified": true,
+      "symbol": "bbqUSDT",
+      "type": "erc4626_vault",
+      "underlying_token": "USDT_MOCK",
+      "underlying_token_address": "0xa7dA08FafDC9097Cc0E7D4f113A61e31d7e8e9b0"
+    },
+    "STEAKHOUSE_USDT_PRIME_DEPOSIT_VAULT_BATCHER": {
+      "address": "0x8de304Cd4F6F46e973bac8EC68366613b530158a",
+      "chain": "ethereum_sepolia",
+      "deployment_block": 11613198,
+      "domain": "product",
+      "note": "DepositVaultBatcherConfidential. Batches confidential assets into the Steakhouse Prime USDT vault. Deploy block 11613198.",
+      "owner": "0x974b27af6914F9A5976c777d840ff5F406F3f828",
+      "side": "deposit",
+      "source_verified": true,
+      "type": "vault_batcher",
+      "vault": "STEAKHOUSE_USDT_PRIME_VAULT",
+      "vault_address": "0x7A9C06bB09A98E64680622aD3B7455c03e983780"
+    },
+    "STEAKHOUSE_USDT_PRIME_REDEEM_VAULT_BATCHER": {
+      "address": "0xeD3ecE0DF57AdAe0b7D11F8962b9386Aca758Be9",
+      "chain": "ethereum_sepolia",
+      "deployment_block": 11613137,
+      "domain": "product",
+      "note": "RedeemVaultBatcherConfidential. Batches confidential share redemptions from the Steakhouse Prime USDT vault.",
+      "owner": "0x974b27af6914F9A5976c777d840ff5F406F3f828",
+      "side": "redeem",
+      "source_verified": true,
+      "type": "vault_batcher",
+      "vault": "STEAKHOUSE_USDT_PRIME_VAULT",
+      "vault_address": "0x7A9C06bB09A98E64680622aD3B7455c03e983780"
+    },
+    "STEAKHOUSE_USDT_PRIME_VAULT": {
+      "address": "0x7A9C06bB09A98E64680622aD3B7455c03e983780",
+      "chain": "ethereum_sepolia",
+      "deployment_block": 11612833,
+      "domain": "product",
+      "name": "Steakhouse Prime USDT",
+      "note": "Morpho VaultV2 'Steakhouse Prime USDT'. Its share token is the underlying of CONFIDENTIAL_STEAKUSDT.",
+      "source_verified": true,
+      "symbol": "steakUSDT",
+      "type": "erc4626_vault",
+      "underlying_token": "USDT_MOCK",
+      "underlying_token_address": "0xa7dA08FafDC9097Cc0E7D4f113A61e31d7e8e9b0"
+    },
+    "TGBP": {
+      "address": "0xf6Ef9ADB61A48E29E36bc873070A46A3D2667ff3",
+      "chain": "ethereum_sepolia",
+      "domain": "product",
+      "name": "tGBP",
+      "note": "Official tGBP testnet erc20. Minting restricted to tGBP org.",
+      "symbol": "tGBP",
+      "type": "erc20"
+    },
+    "TGBP_MOCK": {
+      "address": "0x93c931278A2aad1916783F952f94276eA5111442",
+      "chain": "ethereum_sepolia",
+      "domain": "product",
+      "name": "tGBP (Mock)",
+      "note": "Mock tGBP. Minting restricted to 1M tokens",
+      "owner": "PROTOCOL_DAO",
+      "owner_address": "0x08e8a84c3c8c7cba165B1adcf67Ae4639eF84f52",
+      "symbol": "tGBPMock",
+      "type": "erc20"
+    },
+    "TOKEN_WRAPPER_REGISTRY": {
+      "address": "0x2f0750Bbb0A246059d80e94c454586a7F27a128e",
+      "chain": "ethereum_sepolia",
+      "domain": "product",
+      "name": "Wrappers Registry",
+      "owner": "PROTOCOL_DAO",
+      "owner_address": "0x08e8a84c3c8c7cba165B1adcf67Ae4639eF84f52",
+      "type": "token_wrapper_registry"
+    },
+    "USDC_MOCK": {
+      "address": "0x9b5Cd13b8eFbB58Dc25A05CF411D8056058aDFfF",
+      "chain": "ethereum_sepolia",
+      "domain": "product",
+      "name": "USD Coin (Mock)",
+      "note": "Mock USDC. Minting restricted to 1M tokens",
+      "owner": "PROTOCOL_DAO",
+      "owner_address": "0x08e8a84c3c8c7cba165B1adcf67Ae4639eF84f52",
+      "symbol": "USDCMock",
+      "type": "erc20"
+    },
+    "USDT_MOCK": {
+      "address": "0xa7dA08FafDC9097Cc0E7D4f113A61e31d7e8e9b0",
+      "chain": "ethereum_sepolia",
+      "domain": "product",
+      "name": "Tether USD (Mock)",
+      "note": "Mock USDT. Minting restricted to 1M tokens",
+      "owner": "PROTOCOL_DAO",
+      "owner_address": "0x08e8a84c3c8c7cba165B1adcf67Ae4639eF84f52",
+      "symbol": "USDTMock",
+      "type": "erc20"
+    },
+    "VAULT_BATCHER_ROUTER": {
+      "address": "0xD5BBFF95F3401aeC3B111664F6b72EdAe73814e8",
+      "chain": "ethereum_sepolia",
+      "domain": "product",
+      "name": "Vault Batcher Router",
+      "note": "VaultBatcherConfidentialRouter. Ownerless; fans one confidential deposit or redemption out across several vault batchers. Accepts only wrappers listed on TOKEN_WRAPPER_REGISTRY.",
+      "source_verified": true,
+      "type": "vault_batcher_router"
+    },
+    "WETH_MOCK": {
+      "address": "0xff54739b16576FA5402F211D0b938469Ab9A5f3F",
+      "chain": "ethereum_sepolia",
+      "domain": "product",
+      "name": "Wrapped Ether (Mock)",
+      "note": "Mock WETH. Minting restricted to 1M tokens",
+      "owner": "PROTOCOL_DAO",
+      "owner_address": "0x08e8a84c3c8c7cba165B1adcf67Ae4639eF84f52",
+      "symbol": "WETHMock",
+      "type": "erc20"
+    },
+    "WINTERMUTE_USDC_PENDLE_LOOPING_DEPOSIT_VAULT_BATCHER": {
+      "address": "0x741579B27A8bdD5A09Ed999697FE4D61dCA0A778",
+      "chain": "ethereum_sepolia",
+      "deployment_block": 11613202,
+      "domain": "product",
+      "note": "DepositVaultBatcherConfidential. Batches confidential assets into the Wintermute USDC Looping Pendle vault. Deploy block 11613202.",
+      "owner": "0x974b27af6914F9A5976c777d840ff5F406F3f828",
+      "side": "deposit",
+      "source_verified": true,
+      "type": "vault_batcher",
+      "vault": "WINTERMUTE_USDC_PENDLE_LOOPING_VAULT",
+      "vault_address": "0x6A3CE25499643a5Fe2cF80FB6fBC508c27513436"
+    },
+    "WINTERMUTE_USDC_PENDLE_LOOPING_REDEEM_VAULT_BATCHER": {
+      "address": "0x1E948730EB6fe0a29293EE687315ecD8634dA71a",
+      "chain": "ethereum_sepolia",
+      "deployment_block": 11613140,
+      "domain": "product",
+      "note": "RedeemVaultBatcherConfidential. Batches confidential share redemptions from the Wintermute USDC Looping Pendle vault.",
+      "owner": "0x974b27af6914F9A5976c777d840ff5F406F3f828",
+      "side": "redeem",
+      "source_verified": true,
+      "type": "vault_batcher",
+      "vault": "WINTERMUTE_USDC_PENDLE_LOOPING_VAULT",
+      "vault_address": "0x6A3CE25499643a5Fe2cF80FB6fBC508c27513436"
+    },
+    "WINTERMUTE_USDC_PENDLE_LOOPING_VAULT": {
+      "address": "0x6A3CE25499643a5Fe2cF80FB6fBC508c27513436",
+      "chain": "ethereum_sepolia",
+      "deployment_block": 11612871,
+      "domain": "product",
+      "name": "Wintermute USDC Looping Pendle",
+      "note": "Morpho VaultV2 'Wintermute USDC Looping Pendle'. Its share token is the underlying of CONFIDENTIAL_PENDLEUSDC.",
+      "source_verified": true,
+      "symbol": "armUSDCl",
+      "type": "erc4626_vault",
+      "underlying_token": "USDC_MOCK",
+      "underlying_token_address": "0x9b5Cd13b8eFbB58Dc25A05CF411D8056058aDFfF"
+    },
+    "WINTERMUTE_USDC_PRIME_DEPOSIT_VAULT_BATCHER": {
+      "address": "0x2A4BfF538bD3389cABAf872A5290B5A9280A49A8",
+      "chain": "ethereum_sepolia",
+      "deployment_block": 11613206,
+      "domain": "product",
+      "note": "DepositVaultBatcherConfidential. Batches confidential assets into the Wintermute USDC Prime vault. Deploy block 11613206.",
+      "owner": "0x974b27af6914F9A5976c777d840ff5F406F3f828",
+      "side": "deposit",
+      "source_verified": true,
+      "type": "vault_batcher",
+      "vault": "WINTERMUTE_USDC_PRIME_VAULT",
+      "vault_address": "0xA53C74D16B4c0cc5fA80CFA84E4134F2a897899c"
+    },
+    "WINTERMUTE_USDC_PRIME_REDEEM_VAULT_BATCHER": {
+      "address": "0xBb0F1060c371C8b90864354ABe4A91fc30aA70F1",
+      "chain": "ethereum_sepolia",
+      "deployment_block": 11613143,
+      "domain": "product",
+      "note": "RedeemVaultBatcherConfidential. Batches confidential share redemptions from the Wintermute USDC Prime vault.",
+      "owner": "0x974b27af6914F9A5976c777d840ff5F406F3f828",
+      "side": "redeem",
+      "source_verified": true,
+      "type": "vault_batcher",
+      "vault": "WINTERMUTE_USDC_PRIME_VAULT",
+      "vault_address": "0xA53C74D16B4c0cc5fA80CFA84E4134F2a897899c"
+    },
+    "WINTERMUTE_USDC_PRIME_VAULT": {
+      "address": "0xA53C74D16B4c0cc5fA80CFA84E4134F2a897899c",
+      "chain": "ethereum_sepolia",
+      "deployment_block": 11612856,
+      "domain": "product",
+      "name": "Wintermute USDC Prime",
+      "note": "Morpho VaultV2 'Wintermute USDC Prime'. Its share token is the underlying of CONFIDENTIAL_ARMUSDCP.",
+      "source_verified": true,
+      "symbol": "armUSDCp",
+      "type": "erc4626_vault",
+      "underlying_token": "USDC_MOCK",
+      "underlying_token_address": "0x9b5Cd13b8eFbB58Dc25A05CF411D8056058aDFfF"
+    },
+    "WINTERMUTE_USDC_SELECT_DEPOSIT_VAULT_BATCHER": {
+      "address": "0x672E08e823d230bC7345ddD646BB620273c44E17",
+      "chain": "ethereum_sepolia",
+      "deployment_block": 11613210,
+      "domain": "product",
+      "note": "DepositVaultBatcherConfidential. Batches confidential assets into the Wintermute USDC Select vault. Deploy block 11613210.",
+      "owner": "0x974b27af6914F9A5976c777d840ff5F406F3f828",
+      "side": "deposit",
+      "source_verified": true,
+      "type": "vault_batcher",
+      "vault": "WINTERMUTE_USDC_SELECT_VAULT",
+      "vault_address": "0xa20bC6F7463EAaf600a9E0720aA687a506024fba"
+    },
+    "WINTERMUTE_USDC_SELECT_REDEEM_VAULT_BATCHER": {
+      "address": "0xff1d6A1b42ABCf02c1f753398e4E85a025110c33",
+      "chain": "ethereum_sepolia",
+      "deployment_block": 11613146,
+      "domain": "product",
+      "note": "RedeemVaultBatcherConfidential. Batches confidential share redemptions from the Wintermute USDC Select vault.",
+      "owner": "0x974b27af6914F9A5976c777d840ff5F406F3f828",
+      "side": "redeem",
+      "source_verified": true,
+      "type": "vault_batcher",
+      "vault": "WINTERMUTE_USDC_SELECT_VAULT",
+      "vault_address": "0xa20bC6F7463EAaf600a9E0720aA687a506024fba"
+    },
+    "WINTERMUTE_USDC_SELECT_VAULT": {
+      "address": "0xa20bC6F7463EAaf600a9E0720aA687a506024fba",
+      "chain": "ethereum_sepolia",
+      "deployment_block": 11612849,
+      "domain": "product",
+      "name": "Wintermute USDC Select",
+      "note": "Morpho VaultV2 'Wintermute USDC Select'. Its share token is the underlying of CONFIDENTIAL_ARMUSDCS.",
+      "source_verified": true,
+      "symbol": "armUSDCs",
+      "type": "erc4626_vault",
+      "underlying_token": "USDC_MOCK",
+      "underlying_token_address": "0x9b5Cd13b8eFbB58Dc25A05CF411D8056058aDFfF"
+    },
+    "WINTERMUTE_USDT_PRIME_DEPOSIT_VAULT_BATCHER": {
+      "address": "0xe82d5765BdB44D7d0ec2DC1dcA5135B8409FC8f4",
+      "chain": "ethereum_sepolia",
+      "deployment_block": 11613213,
+      "domain": "product",
+      "note": "DepositVaultBatcherConfidential. Batches confidential assets into the Wintermute USDT Prime vault. Deploy block 11613213.",
+      "owner": "0x974b27af6914F9A5976c777d840ff5F406F3f828",
+      "side": "deposit",
+      "source_verified": true,
+      "type": "vault_batcher",
+      "vault": "WINTERMUTE_USDT_PRIME_VAULT",
+      "vault_address": "0x7e66fad0228dc080A8Ead12e7F6f43C687ECA903"
+    },
+    "WINTERMUTE_USDT_PRIME_REDEEM_VAULT_BATCHER": {
+      "address": "0xAb5d60425607f217Ac37aB7299A9D5B6ecdBBFb9",
+      "chain": "ethereum_sepolia",
+      "deployment_block": 11613150,
+      "domain": "product",
+      "note": "RedeemVaultBatcherConfidential. Batches confidential share redemptions from the Wintermute USDT Prime vault.",
+      "owner": "0x974b27af6914F9A5976c777d840ff5F406F3f828",
+      "side": "redeem",
+      "source_verified": true,
+      "type": "vault_batcher",
+      "vault": "WINTERMUTE_USDT_PRIME_VAULT",
+      "vault_address": "0x7e66fad0228dc080A8Ead12e7F6f43C687ECA903"
+    },
+    "WINTERMUTE_USDT_PRIME_VAULT": {
+      "address": "0x7e66fad0228dc080A8Ead12e7F6f43C687ECA903",
+      "chain": "ethereum_sepolia",
+      "deployment_block": 11612866,
+      "domain": "product",
+      "name": "Wintermute USDT Prime",
+      "note": "Morpho VaultV2 'Wintermute USDT Prime'. Its share token is the underlying of CONFIDENTIAL_ARMUSDTP.",
+      "source_verified": true,
+      "symbol": "armUSDTp",
+      "type": "erc4626_vault",
+      "underlying_token": "USDT_MOCK",
+      "underlying_token_address": "0xa7dA08FafDC9097Cc0E7D4f113A61e31d7e8e9b0"
+    },
+    "WINTERMUTE_USDT_SELECT_DEPOSIT_VAULT_BATCHER": {
+      "address": "0xd6B6d1ACEC2c8095F38b49c5c725930EB9B198E3",
+      "chain": "ethereum_sepolia",
+      "deployment_block": 11613216,
+      "domain": "product",
+      "note": "DepositVaultBatcherConfidential. Batches confidential assets into the Wintermute USDT Select vault. Deploy block 11613216.",
+      "owner": "0x974b27af6914F9A5976c777d840ff5F406F3f828",
+      "side": "deposit",
+      "source_verified": true,
+      "type": "vault_batcher",
+      "vault": "WINTERMUTE_USDT_SELECT_VAULT",
+      "vault_address": "0xbB4BC344517c55f4cB46cC0B1726F2d8Ea946568"
+    },
+    "WINTERMUTE_USDT_SELECT_REDEEM_VAULT_BATCHER": {
+      "address": "0x4c7438086a0F74803b7461DDfd245E6Fcf33eb7C",
+      "chain": "ethereum_sepolia",
+      "deployment_block": 11613153,
+      "domain": "product",
+      "note": "RedeemVaultBatcherConfidential. Batches confidential share redemptions from the Wintermute USDT Select vault.",
+      "owner": "0x974b27af6914F9A5976c777d840ff5F406F3f828",
+      "side": "redeem",
+      "source_verified": true,
+      "type": "vault_batcher",
+      "vault": "WINTERMUTE_USDT_SELECT_VAULT",
+      "vault_address": "0xbB4BC344517c55f4cB46cC0B1726F2d8Ea946568"
+    },
+    "WINTERMUTE_USDT_SELECT_VAULT": {
+      "address": "0xbB4BC344517c55f4cB46cC0B1726F2d8Ea946568",
+      "chain": "ethereum_sepolia",
+      "deployment_block": 11612861,
+      "domain": "product",
+      "name": "Wintermute USDT Select",
+      "note": "Morpho VaultV2 'Wintermute USDT Select'. Its share token is the underlying of CONFIDENTIAL_ARMUSDTS.",
+      "source_verified": true,
+      "symbol": "armUSDTs",
+      "type": "erc4626_vault",
+      "underlying_token": "USDT_MOCK",
+      "underlying_token_address": "0xa7dA08FafDC9097Cc0E7D4f113A61e31d7e8e9b0"
+    },
+    "XAUT_MOCK": {
+      "address": "0x24377AE4AA0C45ecEe71225007f17c5D423dd940",
+      "chain": "ethereum_sepolia",
+      "domain": "product",
+      "name": "XAUt (Mock)",
+      "note": "Mock XAUt. Minting restricted to 1M tokens",
+      "owner": "PROTOCOL_DAO",
+      "owner_address": "0x08e8a84c3c8c7cba165B1adcf67Ae4639eF84f52",
+      "symbol": "XAUtMock",
+      "type": "erc20"
+    },
+    "ZAMA_MOCK": {
+      "address": "0x9216F67a276B4bf1D883C4Ec24095C2bc53C2ef4",
+      "chain": "ethereum_sepolia",
+      "domain": "protocol",
+      "note": "Mock ZAMA",
+      "type": "erc20"
+    },
+    "ZAMA_OFT_ADAPTER": {
+      "address": "0x55D5258841e9Fd304007683ff4637b0a80fb0e62",
+      "chain": "ethereum_sepolia",
+      "delegate": "PROTOCOL_DAO",
+      "delegate_address": "0x08e8a84c3c8c7cba165B1adcf67Ae4639eF84f52",
+      "domain": "protocol",
+      "owner": "PROTOCOL_DAO",
+      "owner_address": "0x08e8a84c3c8c7cba165B1adcf67Ae4639eF84f52",
+      "type": "layerzero_oft_adapter"
+    },
+    "ZAMA_OFT_GW": {
+      "address": "0xcE762c7FDaac795D31a266B9247F8958c159c6d4",
+      "chain": "gateway_testnet",
+      "delegate": "GATEWAY_SAFE",
+      "delegate_address": "0x3241b3A4036a356c5D7e36a432Da2B8e5739D9c9",
+      "domain": "protocol",
+      "owner": "GATEWAY_SAFE",
+      "owner_address": "0x3241b3A4036a356c5D7e36a432Da2B8e5739D9c9",
+      "type": "layerzero_oft"
+    },
+    "ZAMA_TOKEN": {
+      "address": "0xa798B04149e7a61cc95B7D114AD420e8969eA268",
+      "admin_role": "PROTOCOL_DAO",
+      "admin_role_address": "0x08e8a84c3c8c7cba165B1adcf67Ae4639eF84f52",
+      "chain": "ethereum_sepolia",
+      "domain": "protocol",
+      "type": "erc20"
+    }
+  },
+  "lz_dvn_configs": [
+    {
+      "a_chain": "ethereum_sepolia",
+      "a_to_b_confirmations": 15,
+      "b_chain": "gateway_testnet",
+      "b_to_a_confirmations": 20,
+      "optional_dvns": [],
+      "optional_threshold": 0,
+      "pathway": "ethereum_sepolia -> gateway_testnet",
+      "required_dvns": [
+        "LayerZero Labs"
+      ]
+    },
+    {
+      "a_chain": "gateway_testnet",
+      "a_to_b_confirmations": 20,
+      "b_chain": "ethereum_sepolia",
+      "b_to_a_confirmations": 15,
+      "optional_dvns": [],
+      "optional_threshold": 0,
+      "pathway": "gateway_testnet -> ethereum_sepolia",
+      "required_dvns": [
+        "LayerZero Labs"
+      ]
+    }
+  ],
+  "parameters": {},
+  "schema_version": 1
+}

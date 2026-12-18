@@ -1,0 +1,12 @@
+node_modules
+artifacts
+cache
+coverage
+types
+dist
+ignition/deployments
+*.tsbuildinfo
+.env
+frontend/dist
+frontend/public/deployment.json
+.secrets/

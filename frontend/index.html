@@ -1,0 +1,169 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Darkstop: hunt-proof stop-loss on BNB Chain</title>
+    <meta
+      name="description"
+      content="Encrypted stop-loss and take-profit orders on BNB Chain with the Zama Protocol."
+    />
+    <script>
+      try {
+        const t =
+          localStorage.getItem('theme') || (matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark');
+        document.documentElement.dataset.theme = t;
+      } catch (e) {}
+    </script>
+    <link rel="stylesheet" href="/src/style.css" />
+  </head>
+  <body>
+    <header>
+      <div>
+        <div class="kicker">BNB Privacy Hackathon · Zama track</div>
+        <h1>Dark<span>stop</span></h1>
+        <p class="tag">
+          Hunt-proof stop-loss and take-profit on BNB Chain. Size, trigger and kind are encrypted in your browser and
+          never revealed on-chain.
+        </p>
+        <div class="pills">
+          <span class="pill">Zama FHEVM</span><span class="pill" id="net-pill">BNB Chain</span
+          ><span class="pill">One public aggregate per epoch</span>
+        </div>
+      </div>
+      <button id="btn-theme" title="Light / dark theme" aria-label="Toggle theme">◐</button>
+    </header>
+
+    <section class="card" id="start" hidden>
+      <h2>Try it on BSC testnet</h2>
+      <ol>
+        <li>
+          Get free test BNB from the
+          <a href="https://www.bnbchain.org/en/testnet-faucet" target="_blank" rel="noopener">BNB Chain faucet</a>.
+        </li>
+        <li>Connect your wallet (it switches to BSC testnet, chain 97).</li>
+        <li>Wrap tBNB into WBNB, then shield it into confidential cWBNB.</li>
+        <li>Place an encrypted stop-loss or take-profit. Only you can decrypt it.</li>
+      </ol>
+      <p class="muted">
+        Demo video: <a href="https://youtu.be/oyotxXLW1Sc" target="_blank" rel="noopener">youtu.be/oyotxXLW1Sc</a>
+      </p>
+    </section>
+
+    <section id="connect" class="card">
+      <h2>Wallet</h2>
+      <div class="row">
+        <button id="btn-injected">Connect browser wallet</button>
+        <span id="dev-wrap" hidden>
+          or local dev account
+          <select id="dev-index"></select>
+          <button id="btn-dev">Use</button>
+        </span>
+      </div>
+      <p id="who" class="muted">Not connected.</p>
+    </section>
+
+    <section class="card needs-wallet">
+      <h2>
+        <span><span class="n">1</span>Shield WBNB</span>
+      </h2>
+      <p class="muted">Wraps public WBNB into confidential cWBNB and lets Darkstop pull it when you place an order.</p>
+      <div class="row">
+        <input id="shield-amt" type="number" min="0" step="0.000001" value="1" /> WBNB
+        <button id="btn-faucet" hidden>Mint test WBNB (local)</button>
+        <button id="btn-wrap" hidden>Wrap tBNB → WBNB</button>
+        <button id="btn-shield">Shield</button>
+      </div>
+      <p id="balances" class="muted"></p>
+    </section>
+
+    <section class="card needs-wallet">
+      <h2>
+        <span><span class="n">2</span>Place an encrypted order</span>
+      </h2>
+      <div class="row">
+        <label><input type="radio" name="kind" value="stop" checked /> Stop-loss (sell if price ≤ trigger)</label>
+        <label><input type="radio" name="kind" value="tp" /> Take-profit (sell if price ≥ trigger)</label>
+      </div>
+      <div class="row">
+        <label>Size <input id="size" type="number" min="0" step="0.000001" value="1" /> cWBNB</label>
+        <label>Trigger $<input id="trigger" type="number" min="0" step="0.01" value="550" /></label>
+        <button id="btn-place">Encrypt &amp; place</button>
+      </div>
+    </section>
+
+    <section class="card needs-wallet">
+      <h2>
+        <span><span class="n">3</span>My orders</span>
+      </h2>
+      <p class="muted">
+        🔒 is what the chain sees: opaque ciphertext handles. Only you can decrypt them, and nobody, including the
+        keeper, can see whether an order filled.
+      </p>
+      <button id="btn-refresh">Refresh</button>
+      <table>
+        <thead>
+          <tr>
+            <th>#</th>
+            <th>Remaining</th>
+            <th>Trigger</th>
+            <th>Kind</th>
+            <th></th>
+          </tr>
+        </thead>
+        <tbody id="orders"></tbody>
+      </table>
+      <div class="row">
+        <button id="btn-claimable">Decrypt claimable proceeds</button>
+        <span id="claimable" class="muted"></span>
+        <button id="btn-claim">Claim <span class="qsym">cUSDT</span></button>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2>Epoch status <button id="btn-epoch">Refresh</button></h2>
+      <p class="muted">Public on-chain state. Only the aggregate of each epoch is ever revealed.</p>
+      <table class="kv">
+        <tbody id="epoch">
+          <tr>
+            <td class="muted">loading…</td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section class="card">
+      <h2>Epoch history</h2>
+      <p class="muted">Each epoch reveals one number: the total sold. Individual orders never appear.</p>
+      <table>
+        <thead>
+          <tr>
+            <th>Epoch</th>
+            <th>Price</th>
+            <th>Orders</th>
+            <th>Result</th>
+            <th>Tx</th>
+          </tr>
+        </thead>
+        <tbody id="history">
+          <tr>
+            <td class="muted" colspan="5">loading…</td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section class="card">
+      <h2>Contracts</h2>
+      <table class="kv">
+        <tbody id="contracts"></tbody>
+      </table>
+    </section>
+
+    <pre id="log"></pre>
+    <footer>
+      Developer: <a href="https://github.com/pedieth" target="_blank" rel="noopener">github.com/pedieth</a>
+    </footer>
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>
