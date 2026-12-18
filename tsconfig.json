@@ -8,5 +8,5 @@
     "types": ["node"],
     "verbatimModuleSyntax": true
   },
-  "exclude": ["frontend/src/main.ts", "frontend/vite.config.ts", "dist", "frontend/dist", "node_modules"]
+  "exclude": ["frontend/src/main.ts", "frontend/src/status.ts", "frontend/src/history.ts", "frontend/vite.config.ts", "dist", "frontend/dist", "node_modules"]
 }
