@@ -50,6 +50,22 @@
       </p>
     </section>
 
+    <section class="card" id="demo">
+      <h2>Try a demo order (no wallet)</h2>
+      <p class="muted">
+        Read-only simulation: see what an encrypted order looks like on-chain. Nothing is sent and no wallet or funds
+        are needed.
+      </p>
+      <div class="row">
+        <label><input type="radio" name="dkind" value="stop" checked /> Stop-loss</label>
+        <label><input type="radio" name="dkind" value="tp" /> Take-profit</label>
+        <label>Size <input id="demo-size" type="number" min="0" step="0.000001" value="1" /> cWBNB</label>
+        <label>Trigger $<input id="demo-trigger" type="number" min="0" step="0.01" value="550" /></label>
+        <button id="btn-demo">Simulate encrypt &amp; place</button>
+      </div>
+      <div id="demo-out" class="muted"></div>
+    </section>
+
     <section id="connect" class="card">
       <h2>Wallet</h2>
       <div class="row">
