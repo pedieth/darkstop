@@ -120,7 +120,37 @@ async function refreshOrders() {
   if (!orders.length) tbody.innerHTML = '<tr><td colspan="5" class="muted">No open orders.</td></tr>';
 }
 
+function setupDemo() {
+  const hex = (n: number) =>
+    Array.from(crypto.getRandomValues(new Uint8Array(n)), (b) => b.toString(16).padStart(2, '0')).join('');
+  $<HTMLButtonElement>('btn-demo').onclick = () => {
+    const kind =
+      document.querySelector<HTMLInputElement>('input[name="dkind"]:checked')?.value === 'tp'
+        ? 'Take-profit'
+        : 'Stop-loss';
+    const size = $<HTMLInputElement>('demo-size').value;
+    const trig = $<HTMLInputElement>('demo-trigger').value;
+    const out = $('demo-out');
+    out.replaceChildren();
+    const add = (t: string, mono = false) => {
+      const p = document.createElement(mono ? 'code' : 'div');
+      p.textContent = t;
+      out.append(p);
+      if (mono) out.append(document.createElement('br'));
+    };
+    add(`You chose: ${kind}, ${size} cWBNB, trigger $${trig}. Only you would know this.`);
+    add('What the chain would see (random demo handles, not real):');
+    add(`size    🔒 0x${hex(32)}`, true);
+    add(`trigger 🔒 0x${hex(32)}`, true);
+    add(`kind    🔒 0x${hex(32)}`, true);
+    add(
+      'At epoch end only one number is revealed: the total sold across all orders. This was a simulation: nothing was sent.',
+    );
+  };
+}
+
 async function main() {
+  setupDemo();
   document.querySelectorAll('.needs-wallet').forEach((e) => {
     e.classList.add('disabled');
   });

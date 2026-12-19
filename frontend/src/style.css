@@ -242,8 +242,17 @@ table.kv td:first-child {
   padding: 12px 14px;
 }
 .needs-wallet.disabled {
-  opacity: 0.45;
   pointer-events: none;
+}
+/* Dim only the controls, keep headings and text readable (light theme contrast fix). */
+.needs-wallet.disabled > :not(h2):not(p) {
+  opacity: 0.5;
+}
+.needs-wallet.disabled h2 {
+  color: var(--text);
+}
+#demo-out {
+  margin-top: 8px;
 }
 footer {
   margin-top: 28px;
