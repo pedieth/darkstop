@@ -2,7 +2,7 @@
 
 Darkstop is a confidential stop-loss / take-profit engine on the Zama Protocol (FHEVM), targeting BNB Smart Chain.
 This document says what stays secret, who can see what, what still leaks, and what limits that leak. It covers the
-code in `contracts/Darkstop.sol` as tested locally. It has not been audited and has not run on a live network.
+code in `contracts/Darkstop.sol` as tested locally and in one full epoch on BSC testnet (chain 97, 2026-12-17; see the README table). It has not been audited and has never run on mainnet.
 
 ## Adversaries
 

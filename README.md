@@ -6,13 +6,19 @@ Stop-losses get hunted because they are visible. Darkstop keeps the **size, trig
 take-profit) of every order encrypted with the Zama Protocol (FHEVM), and executes them in batches so that no
 per-order result is ever decrypted.
 
-> Status: **prototype, running on BSC testnet.** 33/33 tests pass on the FHEVM mock stack (Hardhat 3), and one full
+> Status: **prototype, running on BSC testnet.** 34/34 tests pass on the FHEVM mock stack (Hardhat 3), and one full
 > epoch (2 encrypted orders → process → settle → distribute → withdraw) ran on BSC testnet (chain 97) on
 > 2026-12-17 through the real Zama testnet relayer. It has not been audited. See "Live on BSC testnet" below.
 
 - **Live app (BSC testnet):** https://darkstop.pages.dev
 - **Demo video (2:37):** https://youtu.be/oyotxXLW1Sc
 - **Announcement:** https://x.com/Pedi_eth/status/2133794924759839194
+
+## Judge quick check (2 minutes, no wallet)
+
+1. Open the live app: https://darkstop.pages.dev — epoch history and contract links are public, no wallet needed. The wallet-free demo order shows what the chain would see.
+2. Verify the settled epoch on BscScan: `settleEpoch` tx [0x284b5fa540ed8ea58cc5d4d81e3e4406a7e3b525995e4a1a32fa7ea70922d0a6](https://testnet.bscscan.com/tx/0x284b5fa540ed8ea58cc5d4d81e3e4406a7e3b525995e4a1a32fa7ea70922d0a6) (BSC testnet, chain 97).
+3. Run the proof locally: `npm install`, then `npx hardhat test` (34 tests, no keys). The leak transcript and sybil-jitter tests cover the privacy core; [THREAT_MODEL.md](THREAT_MODEL.md) states what still leaks.
 
 ## Why the obvious design leaks
 
@@ -64,7 +70,7 @@ that the full public transcript is identical whether or not a lone order's stop 
 | `test/`                                  | node:test + viem on the `@fhevm/hardhat-plugin-v3` mock stack.                                              |
 | `keeper/`                                | Keeper bot (TypeScript, viem + `@zama-fhe/sdk` relayer). Pages 16 / 4, waits for public decryption.         |
 | `frontend/`                              | Static Vite app: shield, place encrypted SL/TP, decrypt own order, cancel, claim.                           |
-| `scripts/`                               | `deploy-bsc-testnet.ts` (not run), `frontend-e2e.ts` (local node), `local-deployment.ts`, `ui-smoke.mjs`.   |
+| `scripts/`                               | `deploy-bsc-testnet.ts` (run 2026-12-17, see "Live on BSC testnet" below), `frontend-e2e.ts` (local node), `local-deployment.ts`, `ui-smoke.mjs`.   |
 | `THREAT_MODEL.md`                        | What is encrypted, who decrypts, what leaks, mitigations.                                                   |
 | `docs/slither.txt`                       | Static-analysis output and triage.                                                                          |
 | `ignition/modules/DarkstopLocal.ts`      | One-shot local deployment of mocks + Darkstop.                                                              |
@@ -88,7 +94,7 @@ Node ≥ 22.
 ```bash
 npm install
 npx hardhat build
-npx hardhat test                 # 33 tests (contracts, sybil jitter, keeper, frontend client)
+npx hardhat test                 # 34 tests (contracts, sybil jitter, keeper, frontend client, docs guard)
 npx hardhat test --coverage      # Darkstop.sol ~98% lines
 npm run deploy:local             # in-memory deployment of mocks + Darkstop
 npm run lint                     # eslint (strict type-checked) + prettier
@@ -157,7 +163,9 @@ Sybil k-1 attack vs encrypted k-jitter
   ✔ the jittered threshold is never decryptable: not publicly, not by keeper, owner or users
   ✔ rejects a non-power-of-two or oversized jitter; 0 and 1 both mean off
   ✔ honest flow still executes under jitter once the batch clears k + J - 1
-33 passing
+Docs guard
+  ✓ README and threat model carry no stale claims and link the live testnet proof
+34 passing
 ```
 
 ### What the mock cannot tell you (honest limits)
