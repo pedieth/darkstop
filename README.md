@@ -1,3 +1,5 @@
+[![CI](https://github.com/pedieth/darkstop/actions/workflows/ci.yml/badge.svg)](https://github.com/pedieth/darkstop/actions/workflows/ci.yml)
+
 # Darkstop: hunt-proof stop-loss / take-profit on BNB Chain
 
 Stop-losses get hunted because they are visible. Darkstop keeps the **size, trigger price and kind** (stop-loss or
