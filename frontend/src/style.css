@@ -296,3 +296,52 @@ footer {
   display: inline-flex;
   align-items: baseline;
 }
+/* Observer vs owner view */
+.seg {
+  display: inline-flex;
+  border: 1px solid var(--border);
+  border-radius: 9px;
+  overflow: hidden;
+  flex-shrink: 0;
+}
+.card h2 .seg button {
+  border: 0;
+  border-radius: 0;
+  background: var(--card-2);
+  color: var(--muted);
+}
+.card h2 .seg button.on {
+  background: var(--accent);
+  color: var(--accent-ink);
+}
+.scroll {
+  overflow-x: auto;
+}
+#observer-table td {
+  white-space: nowrap;
+}
+#observer-table .sealed::before {
+  content: '🔒 ';
+}
+#observer-table .plain {
+  color: var(--ok);
+  font-weight: 600;
+}
+#observer-table tr.mine td:first-child::after {
+  content: ' (you)';
+  color: var(--accent);
+  font-size: 0.8em;
+}
+@media (max-width: 480px) {
+  #observer h2 {
+    flex-wrap: wrap;
+  }
+  #observer-table th,
+  #observer-table td {
+    padding: 7px 3px;
+    font-size: 0.72rem;
+  }
+  #observer-table .sealed::before {
+    content: '';
+  }
+}

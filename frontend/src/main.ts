@@ -6,6 +6,7 @@ import {
   http,
   type Chain,
   type EIP1193Provider,
+  type PublicClient,
   fallback,
 } from 'viem';
 import { mnemonicToAccount } from 'viem/accounts';
@@ -13,9 +14,19 @@ import { renderContracts, refreshEpoch } from './status.js';
 import { renderHistory } from './history.js';
 import { bscTestnet, hardhat } from 'viem/chains';
 
-import { createDarkstopClient, type DarkstopClient, type Deployment } from './client.js';
+import { createDarkstopClient, readBook, type BookOrder, type DarkstopClient, type Deployment } from './client.js';
 import { makeSdk } from './sdk.js';
-import { ensureChain, NO_WALLET_MESSAGE, parseAmount, quoteSymbol, type ChainWallet } from './helpers.js';
+import {
+  ensureChain,
+  NO_WALLET_MESSAGE,
+  observerRows,
+  observerSummary,
+  parseAmount,
+  quoteSymbol,
+  shortHex,
+  type ChainWallet,
+  type View,
+} from './helpers.js';
 
 // eslint-disable-next-line @typescript-eslint/no-unnecessary-type-parameters -- typed DOM lookup helper
 const $ = <T extends HTMLElement = HTMLElement>(id: string) => document.getElementById(id) as T;
@@ -107,6 +118,7 @@ async function refreshOrders() {
         const d = await a.decryptOrder(o);
         decrypted.set(o.id, d);
         show(d);
+        renderObserver();
       });
     // A cached value can be stale after an epoch filled the order; re-decrypt to refresh it.
     const cached = decrypted.get(o.id);
@@ -124,6 +136,75 @@ async function refreshOrders() {
     tbody.append(tr);
   }
   if (!orders.length) tbody.innerHTML = '<tr><td colspan="5" class="muted">No open orders.</td></tr>';
+}
+
+let book: BookOrder[] = [];
+let view: View = 'observer';
+const EXPLORER = 'https://testnet.bscscan.com';
+
+/** Observer vs owner table: the same open book, as a chain watcher sees it and as its owner sees it. */
+function renderObserver() {
+  const tbody = $('observer-book');
+  const rows = observerRows(book, app?.address, decrypted, view);
+  $('observer-summary').textContent = observerSummary(book);
+  $('observer-note').textContent =
+    view === 'observer'
+      ? 'Live from the chain, no wallet needed. This is everything a bot or stop-hunter watching the chain can read about the open orders.'
+      : app
+        ? 'Owner view: your own orders show the values only you can decrypt (use Decrypt in My orders). Everyone else’s stay sealed, for you too.'
+        : 'Owner view: connect your wallet and decrypt your orders in My orders. Without the key, every order stays sealed.';
+  tbody.replaceChildren();
+  if (!rows.length) {
+    const tr = document.createElement('tr');
+    tr.innerHTML = '<td class="muted" colspan="5">No open orders right now.</td>';
+    tbody.append(tr);
+    return;
+  }
+  for (const r of rows) {
+    const tr = document.createElement('tr');
+    if (r.mine) tr.className = 'mine';
+    const td = (t: string, cls = '', title = '') => {
+      const c = document.createElement('td');
+      c.textContent = t;
+      if (cls) c.className = cls;
+      if (title) c.title = title;
+      tr.append(c);
+    };
+    td(`#${r.id.toString()}`);
+    const oc = document.createElement('td');
+    if (dep.chainId === 97) {
+      const a = document.createElement('a');
+      a.href = `${EXPLORER}/address/${r.owner}`;
+      a.target = '_blank';
+      a.rel = 'noopener';
+      a.className = 'mono';
+      a.textContent = shortHex(r.owner, 6, 4);
+      oc.append(a);
+    } else oc.textContent = shortHex(r.owner, 6, 4);
+    tr.append(oc);
+    for (const k of ['size', 'trigger', 'kind'] as const) {
+      if (r.plain) td(r.plain[k], 'plain', `ciphertext on chain: ${r.sealed[k]}`);
+      else td(r.sealed[k], 'mono muted sealed', 'ciphertext handle: what the chain stores');
+    }
+    tbody.append(tr);
+  }
+}
+
+async function refreshBook(client: PublicClient) {
+  book = await readBook(client, dep.darkstop);
+  renderObserver();
+}
+
+function setView(v: View) {
+  view = v;
+  for (const [id, on] of [
+    ['view-observer', v === 'observer'],
+    ['view-owner', v === 'owner'],
+  ] as const) {
+    $(id).classList.toggle('on', on);
+    $(id).setAttribute('aria-pressed', String(on));
+  }
+  renderObserver();
 }
 
 function setupDemo() {
@@ -197,8 +278,23 @@ async function main() {
       $('epoch').innerHTML = '<tr><td class="muted">RPC unreachable, retrying in 30s</td></tr>';
       log(`epoch status: ${e instanceof Error ? e.message.split('\n')[0] : String(e)}`);
     });
-  $<HTMLButtonElement>('btn-epoch').onclick = epoch;
+  const bookRefresh = () =>
+    void refreshBook(statusClient).catch((e: unknown) => {
+      $('observer-book').innerHTML = '<tr><td class="muted" colspan="5">RPC unreachable, retrying in 30s</td></tr>';
+      log(`order book: ${e instanceof Error ? e.message.split('\n')[0] : String(e)}`);
+    });
+  $<HTMLButtonElement>('view-observer').onclick = () => {
+    setView('observer');
+  };
+  $<HTMLButtonElement>('view-owner').onclick = () => {
+    setView('owner');
+  };
+  $<HTMLButtonElement>('btn-epoch').onclick = () => {
+    epoch();
+    bookRefresh();
+  };
   epoch();
+  bookRefresh();
   const deployBlock = (dep as { deployBlock?: number }).deployBlock;
   void renderHistory(
     $('history'),
@@ -210,7 +306,10 @@ async function main() {
     $('history').innerHTML = '<tr><td class="muted" colspan="5">History unavailable right now.</td></tr>';
     log(`epoch history: ${e instanceof Error ? e.message.split('\n')[0] : String(e)}`);
   });
-  setInterval(epoch, 30_000);
+  setInterval(() => {
+    epoch();
+    bookRefresh();
+  }, 30_000);
 
   if (dep.chainId === 31337) {
     $('dev-wrap').hidden = false;

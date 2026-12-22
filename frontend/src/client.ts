@@ -129,6 +129,31 @@ function pick(rec: Record<string, unknown>, h: Hex): unknown {
   return k === undefined ? undefined : rec[k];
 }
 
+export type BookOrder = { id: bigint; owner: Address; amount: Hex; trigger: Hex; isStop: Hex };
+
+/**
+ * Every open order exactly as any observer can read it from public storage: id, owner and three ciphertext
+ * handles. Wallet-free. Walks the on-chain active-order list instead of scanning OrderPlaced logs: public BSC RPCs
+ * reject or cap eth_getLogs ranges, and only active orders matter. The list is bounded by params.maxActiveOrders.
+ */
+export async function readBook(publicClient: PublicClient, at: Address): Promise<BookOrder[]> {
+  const n = await publicClient.readContract({ address: at, abi: darkstopAbi, functionName: 'activeOrderCount' });
+  const ids = await Promise.all(
+    Array.from({ length: Number(n) }, (_, i) =>
+      publicClient.readContract({ address: at, abi: darkstopAbi, functionName: 'activeOrderIdAt', args: [BigInt(i)] }),
+    ),
+  );
+  const rows = await Promise.all(
+    ids.map((id) => publicClient.readContract({ address: at, abi: darkstopAbi, functionName: 'getOrder', args: [id] })),
+  );
+  const out: BookOrder[] = [];
+  rows.forEach(([owner, active, amount, trigger, isStop], i) => {
+    if (active) out.push({ id: ids[i], owner, amount, trigger, isStop });
+  });
+  out.sort((a, b) => (a.id < b.id ? -1 : 1));
+  return out;
+}
+
 export function createDarkstopClient(o: {
   sdk: SdkLike;
   publicClient: PublicClient;
@@ -228,32 +253,10 @@ export function createDarkstopClient(o: {
 
     /** Your orders that are still open (cancelled ones are deleted on-chain). */
     async myOrders(): Promise<MyOrder[]> {
-      // Walk the on-chain active-order list instead of scanning OrderPlaced logs: public BSC RPCs reject or cap
-      // eth_getLogs ranges, and only active orders matter here. The list is bounded by params.maxActiveOrders.
-      const at = d.darkstop;
-      const n = await publicClient.readContract({ address: at, abi: darkstopAbi, functionName: 'activeOrderCount' });
-      const ids = await Promise.all(
-        Array.from({ length: Number(n) }, (_, i) =>
-          publicClient.readContract({
-            address: at,
-            abi: darkstopAbi,
-            functionName: 'activeOrderIdAt',
-            args: [BigInt(i)],
-          }),
-        ),
-      );
-      const rows = await Promise.all(
-        ids.map((id) =>
-          publicClient.readContract({ address: at, abi: darkstopAbi, functionName: 'getOrder', args: [id] }),
-        ),
-      );
-      const out: MyOrder[] = [];
-      rows.forEach(([owner, active, amount, trigger, isStop], i) => {
-        if (owner.toLowerCase() === me.toLowerCase() && active)
-          out.push({ id: ids[i], active, amount, trigger, isStop });
-      });
-      out.sort((a, b) => (a.id < b.id ? -1 : 1));
-      return out;
+      const book = await readBook(publicClient, d.darkstop);
+      return book
+        .filter((b) => b.owner.toLowerCase() === me.toLowerCase())
+        .map(({ id, amount, trigger, isStop }) => ({ id, active: true, amount, trigger, isStop }));
     },
 
     /** User decryption (needs your signature on a permit the first time). Only you can do this. */

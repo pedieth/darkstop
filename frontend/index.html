@@ -66,6 +66,42 @@
       <div id="demo-out" class="muted"></div>
     </section>
 
+    <section class="card" id="observer">
+      <h2>
+        What the chain sees
+        <span class="seg" role="group" aria-label="View">
+          <button id="view-observer" class="on" aria-pressed="true">Observer view</button
+          ><button id="view-owner" aria-pressed="false">Owner view</button>
+        </span>
+      </h2>
+      <p class="muted" id="observer-note">
+        Live from BSC testnet, no wallet needed. This is everything a bot or stop-hunter watching the chain can read
+        about the open orders.
+      </p>
+      <p id="observer-summary" class="muted"></p>
+      <div class="scroll">
+        <table id="observer-table">
+          <thead>
+            <tr>
+              <th>#</th>
+              <th>Owner</th>
+              <th>Size</th>
+              <th>Trigger</th>
+              <th>Kind</th>
+            </tr>
+          </thead>
+          <tbody id="observer-book">
+            <tr>
+              <td class="muted" colspan="5">loading…</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="muted">
+        The only numbers ever made public are the per-epoch totals in <a href="#history-card">Epoch history</a>.
+      </p>
+    </section>
+
     <section id="connect" class="card">
       <h2>Wallet</h2>
       <div class="row">
@@ -148,7 +184,7 @@
       </table>
     </section>
 
-    <section class="card">
+    <section class="card" id="history-card">
       <h2>Epoch history</h2>
       <p class="muted">Each epoch reveals one number: the total sold. Individual orders never appear.</p>
       <table>

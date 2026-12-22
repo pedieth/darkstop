@@ -70,3 +70,58 @@ export const quoteSymbol = (chainId: number) => (chainId === BSC_TESTNET_ID ? 'c
 
 /** 6-decimal confidential-token amount with its unit, e.g. "1.5 cdUSD". The unit is never dropped. */
 export const fmtToken = (v: bigint, symbol: string) => `${Number(formatUnits(v, 6)).toString()} ${symbol}`;
+
+/* ------------------------------------------------------------------ Observer view */
+
+export type SealedOrder = { id: bigint; owner: string; amount: string; trigger: string; isStop: string };
+export type PlainOrder = { remaining: bigint; trigger: bigint; isStop: boolean };
+export type View = 'observer' | 'owner';
+export type ObserverRow = {
+  id: bigint;
+  owner: string;
+  mine: boolean;
+  /** What every chain watcher reads: three opaque ciphertext handles. */
+  sealed: { size: string; trigger: string; kind: string };
+  /** Only in the owner view, only for your own orders, only after you decrypted them in this tab. */
+  plain?: { size: string; trigger: string; kind: string };
+};
+
+export const shortHex = (h: string, head = 10, tail = 4) =>
+  h.length > head + tail + 1 ? `${h.slice(0, head)}…${h.slice(-tail)}` : h;
+
+/**
+ * Rows for the "Observer vs owner" table. In the observer view no plaintext is ever produced, even for your own
+ * decrypted orders; in the owner view plaintext appears only on rows you own and have decrypted. Pure, so the
+ * privacy boundary of the UI is unit-tested.
+ */
+export function observerRows(
+  book: readonly SealedOrder[],
+  me: string | undefined,
+  decrypted: ReadonlyMap<bigint, PlainOrder>,
+  view: View,
+): ObserverRow[] {
+  return book.map((o) => {
+    const mine = me?.toLowerCase() === o.owner.toLowerCase();
+    const row: ObserverRow = {
+      id: o.id,
+      owner: o.owner,
+      mine,
+      sealed: { size: shortHex(o.amount, 6), trigger: shortHex(o.trigger, 6), kind: shortHex(o.isStop, 6) },
+    };
+    const d = decrypted.get(o.id);
+    if (view === 'owner' && mine && d)
+      row.plain = {
+        size: `${formatUnits(d.remaining, 6)} cWBNB`,
+        trigger: `$${formatUnits(d.trigger, 8)}`,
+        kind: d.isStop ? 'stop-loss' : 'take-profit',
+      };
+    return row;
+  });
+}
+
+/** One-line summary of what a watcher can and cannot learn from the open book. */
+export function observerSummary(book: readonly SealedOrder[]) {
+  const owners = new Set(book.map((o) => o.owner.toLowerCase())).size;
+  const n = book.length;
+  return `${String(n)} open order${n === 1 ? '' : 's'} from ${String(owners)} address${owners === 1 ? '' : 'es'}. Visible: which address placed each order. Hidden: every size, trigger price and side (stop-loss or take-profit).`;
+}
