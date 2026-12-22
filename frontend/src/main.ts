@@ -53,6 +53,50 @@ async function busy<T>(btn: HTMLButtonElement, f: () => Promise<T>) {
   }
 }
 
+let watchingWallet = false;
+
+/** Switch the wallet to the deployment's chain, adding BSC testnet first if the wallet does not know it. */
+async function ensureChain(eth: EIP1193Provider) {
+  const hexId = `0x${dep.chainId.toString(16)}`;
+  try {
+    await eth.request({ method: 'wallet_switchEthereumChain', params: [{ chainId: hexId }] });
+  } catch (e) {
+    const code = (e as { code?: number; data?: { originalError?: { code?: number } } }).code;
+    const inner = (e as { data?: { originalError?: { code?: number } } }).data?.originalError?.code;
+    if ((code === 4902 || inner === 4902) && dep.chainId === 97) {
+      await eth.request({
+        method: 'wallet_addEthereumChain',
+        params: [
+          {
+            chainId: hexId,
+            chainName: 'BNB Smart Chain Testnet',
+            nativeCurrency: { name: 'tBNB', symbol: 'tBNB', decimals: 18 },
+            rpcUrls: ['https://bsc-testnet-dataseed.bnbchain.org', 'https://bsc-testnet-rpc.publicnode.com'],
+            blockExplorerUrls: ['https://testnet.bscscan.com'],
+          },
+        ],
+      });
+    } else if (code === 4001)
+      throw new Error(`network switch rejected; Darkstop runs on chain ${String(dep.chainId)}`, { cause: e });
+  }
+  const now = Number(await eth.request({ method: 'eth_chainId' }));
+  if (now !== dep.chainId)
+    throw new Error(`wallet is on chain ${String(now)}; switch it to chain ${String(dep.chainId)} and connect again`);
+}
+
+/** Parse a positive decimal amount from an input, with a readable error instead of a viem one. */
+function amount(id: string, decimals: number, what: string) {
+  const v = $<HTMLInputElement>(id).value.trim();
+  let n = 0n;
+  try {
+    n = parseUnits(v, decimals);
+  } catch {
+    /* falls through to the error below */
+  }
+  if (!/^\d*\.?\d+$|^\d+\.$/.test(v) || n <= 0n) throw new Error(`enter a positive ${what}`);
+  return n;
+}
+
 async function connect(walletClient: Parameters<typeof createDarkstopClient>[0]['walletClient']) {
   const publicClient = createPublicClient({ chain, transport: rpc() });
   const sdk = await makeSdk(publicClient, walletClient, dep.chainId, () =>
@@ -187,7 +231,7 @@ async function main() {
   renderContracts($('contracts'), dep, QSYM);
   const statusClient = createPublicClient({ chain, transport: rpc() });
   const epoch = () =>
-    void refreshEpoch($('epoch'), statusClient, dep).catch((e: unknown) => {
+    void refreshEpoch($('epoch'), statusClient, dep, QSYM).catch((e: unknown) => {
       $('epoch').innerHTML = '<tr><td class="muted">RPC unreachable, retrying in 30s</td></tr>';
       log(`epoch status: ${e instanceof Error ? e.message.split('\n')[0] : String(e)}`);
     });
@@ -216,7 +260,7 @@ async function main() {
   if (dep.chainId === 97) $('btn-wrap').hidden = false;
   $<HTMLButtonElement>('btn-wrap').onclick = () =>
     void busy($<HTMLButtonElement>('btn-wrap'), async () => {
-      await app?.wrapNative(parseUnits($<HTMLInputElement>('shield-amt').value, BASE_DEC));
+      await app?.wrapNative(amount('shield-amt', BASE_DEC, 'amount'));
       log('wrapped tBNB into WBNB');
       await refreshBalances();
     });
@@ -224,12 +268,23 @@ async function main() {
   $<HTMLButtonElement>('btn-injected').onclick = () =>
     void busy($<HTMLButtonElement>('btn-injected'), async () => {
       const eth = (window as unknown as { ethereum?: EIP1193Provider }).ethereum;
-      if (!eth) throw new Error('no browser wallet found');
+      if (!eth)
+        throw new Error(
+          'no browser wallet found. Install MetaMask or another EVM wallet; the demo order above needs no wallet.',
+        );
       const [addr] = await eth.request({ method: 'eth_requestAccounts' });
-      await eth
-        .request({ method: 'wallet_switchEthereumChain', params: [{ chainId: `0x${dep.chainId.toString(16)}` }] })
-        .catch(() => undefined);
+      await ensureChain(eth);
       await connect(createWalletClient({ chain, transport: custom(eth), account: addr }));
+      // Switching network or account in the wallet invalidates the client; start clean.
+      if (!watchingWallet) {
+        watchingWallet = true;
+        eth.on('chainChanged', () => {
+          location.reload();
+        });
+        eth.on('accountsChanged', () => {
+          location.reload();
+        });
+      }
     });
   $<HTMLButtonElement>('btn-dev').onclick = () =>
     void busy($<HTMLButtonElement>('btn-dev'), async () => {
@@ -240,13 +295,13 @@ async function main() {
 
   $<HTMLButtonElement>('btn-faucet').onclick = () =>
     void busy($<HTMLButtonElement>('btn-faucet'), async () => {
-      await app?.faucet(parseUnits($<HTMLInputElement>('shield-amt').value, BASE_DEC));
+      await app?.faucet(amount('shield-amt', BASE_DEC, 'amount'));
       await refreshBalances();
     });
   $<HTMLButtonElement>('btn-shield').onclick = () =>
     void busy($<HTMLButtonElement>('btn-shield'), async () => {
       // wrapper rate: 18-dec WBNB -> 6-dec cWBNB, so only whole 1e12 multiples wrap exactly
-      const raw = parseUnits($<HTMLInputElement>('shield-amt').value, C_DEC) * 10n ** BigInt(BASE_DEC - C_DEC);
+      const raw = amount('shield-amt', C_DEC, 'amount') * 10n ** BigInt(BASE_DEC - C_DEC);
       await app?.shield(raw);
       log('shielded; Darkstop is now an operator on your cWBNB');
       await refreshBalances();
@@ -254,8 +309,8 @@ async function main() {
   $<HTMLButtonElement>('btn-place').onclick = () =>
     void busy($<HTMLButtonElement>('btn-place'), async () => {
       if (!app) return;
-      const size = parseUnits($<HTMLInputElement>('size').value, C_DEC);
-      const trigger = parseUnits($<HTMLInputElement>('trigger').value, PRICE_DEC);
+      const size = amount('size', C_DEC, 'size');
+      const trigger = amount('trigger', PRICE_DEC, 'trigger price');
       const isStop = document.querySelector<HTMLInputElement>('input[name=kind]:checked')?.value !== 'tp';
       const id = await app.placeOrder(size, trigger, isStop);
       log(`order ${id.toString()} placed (size, trigger and kind encrypted)`);
