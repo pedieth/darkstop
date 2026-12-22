@@ -1,0 +1,55 @@
+name: Deploy site
+
+# Every push to main that passes CI publishes frontend/dist to Cloudflare Pages (project "darkstop"),
+# so https://darkstop.pages.dev never lags behind the code. The BSC testnet addresses come from the
+# committed, public deploy/deployment.bsc-testnet.json (on-chain addresses only, no secrets).
+
+on:
+  workflow_run:
+    workflows: [CI]
+    types: [completed]
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  deployments: write
+
+concurrency:
+  group: pages-deploy
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    if: github.event_name == 'workflow_dispatch' || (github.event.workflow_run.conclusion == 'success' && github.event.workflow_run.event == 'push')
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.workflow_run.head_sha || github.sha }}
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - name: Use the public BSC testnet deployment
+        run: |
+          node -e "const d=require('./deploy/deployment.bsc-testnet.json'); if (d.chainId!==97||!/^0x[0-9a-fA-F]{40}$/.test(d.darkstop)) process.exit(1)"
+          mkdir -p frontend/public
+          cp deploy/deployment.bsc-testnet.json frontend/public/deployment.json
+      - run: npm run frontend:build
+      - name: Check the build carries the testnet deployment
+        run: |
+          grep -q '"chainId": 97' frontend/dist/deployment.json
+      - name: Publish to Cloudflare Pages
+        uses: cloudflare/wrangler-action@v3
+        with:
+          apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          accountId: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          command: pages deploy frontend/dist --project-name=darkstop --branch=main --commit-hash=${{ github.event.workflow_run.head_sha || github.sha }}
+      - name: Smoke-check the live site
+        run: |
+          sleep 20
+          curl -fsS https://darkstop.pages.dev/ | grep -q '<title>'
+          curl -fsS https://darkstop.pages.dev/deployment.json | grep -q '"chainId": 97'
