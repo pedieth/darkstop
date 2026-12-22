@@ -251,6 +251,10 @@ table.kv td:first-child {
 .needs-wallet.disabled h2 {
   color: var(--text);
 }
+#history a.mono {
+  white-space: nowrap;
+  word-break: normal;
+}
 #demo-out {
   margin-top: 8px;
 }
