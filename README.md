@@ -279,8 +279,9 @@ Notes from the run:
 
 ### Verified source
 
-Darkstop, cWBNB and cdUSD are **exact matches** (creation and runtime bytecode, metadata hash included) on
-Sourcify, from the same solc 0.8.27 standard-JSON input as `artifacts/build-info` (optimizer 200 runs, `cancun`):
+Darkstop, cWBNB and cdUSD are verified with an **exact match** (creation and runtime bytecode, metadata hash
+included) on Sourcify and on BscScan testnet (the address links above open the verified source), from the same
+solc 0.8.27 standard-JSON input as `artifacts/build-info` (optimizer 200 runs, `cancun`). Sourcify:
 
 - Darkstop: https://repo.sourcify.dev/97/0x70e2c676d056ad2d7d82108ab4c012db6d8157a5
 - cWBNB: https://repo.sourcify.dev/97/0x89a82f12fcf3d1c688ed18fe383e418909369bea
