@@ -6,7 +6,7 @@ Stop-losses get hunted because they are visible. Darkstop keeps the **size, trig
 take-profit) of every order encrypted with the Zama Protocol (FHEVM), and executes them in batches so that no
 per-order result is ever decrypted.
 
-> Status: **prototype, running on BSC testnet.** 34/34 tests pass on the FHEVM mock stack (Hardhat 3), and one full
+> Status: **prototype, running on BSC testnet.** 45/45 tests pass on the FHEVM mock stack (Hardhat 3), and one full
 > epoch (4 encrypted orders → process → settle → distribute → withdraw) ran on BSC testnet (chain 97) on
 > 2026-12-17 through the real Zama testnet relayer. It has not been audited. See "Live on BSC testnet" below.
 
@@ -16,9 +16,12 @@ per-order result is ever decrypted.
 
 ## Judge quick check (2 minutes, no wallet)
 
-1. Open the live app: https://darkstop.pages.dev — epoch history and contract links are public, no wallet needed. The wallet-free demo order shows what the chain would see.
+1. Open the live app: https://darkstop.pages.dev — no wallet needed. **What the chain sees** lists every open order
+   on the live book exactly as a chain watcher reads it: owner address plus three ciphertext handles (size, trigger,
+   side). Flip to **Owner view** to see that only the owner, after decrypting, gets the numbers. Epoch history shows
+   the one value each epoch reveals.
 2. Verify the settled epoch on BscScan: `settleEpoch` tx [0x284b5fa540ed8ea58cc5d4d81e3e4406a7e3b525995e4a1a32fa7ea70922d0a6](https://testnet.bscscan.com/tx/0x284b5fa540ed8ea58cc5d4d81e3e4406a7e3b525995e4a1a32fa7ea70922d0a6) (BSC testnet, chain 97).
-3. Run the proof locally: `npm install`, then `npx hardhat test` (34 tests, no keys). The leak transcript and sybil-jitter tests cover the privacy core; [THREAT_MODEL.md](THREAT_MODEL.md) states what still leaks.
+3. Run the proof locally: `npm install`, then `npx hardhat test` (45 tests, no keys). The leak transcript and sybil-jitter tests cover the privacy core; [THREAT_MODEL.md](THREAT_MODEL.md) states what still leaks.
 
 ## Why the obvious design leaks
 
@@ -94,7 +97,7 @@ Node ≥ 22.
 ```bash
 npm install
 npx hardhat build
-npx hardhat test                 # 34 tests (contracts, sybil jitter, keeper, frontend client, docs guard)
+npx hardhat test                 # 45 tests (contracts, sybil jitter, keeper, frontend client + helpers, docs guard)
 npx hardhat test --coverage      # Darkstop.sol ~98% lines
 npm run deploy:local             # in-memory deployment of mocks + Darkstop
 npm run lint                     # eslint (strict type-checked) + prettier
@@ -165,7 +168,20 @@ Sybil k-1 attack vs encrypted k-jitter
   ✔ honest flow still executes under jitter once the batch clears k + J - 1
 Docs guard
   ✓ README and threat model carry no stale claims and link the live testnet proof
-34 passing
+Frontend helpers (regression guards)
+  ✔ adds BSC testnet when the wallet does not know chain 97, then lands on it
+  ✔ switches without adding when the wallet already knows chain 97
+  ✔ refuses to connect on the wrong chain, and explains a rejected switch
+  ✔ recognises a wrapped 4902 and only adds BSC testnet
+  ✔ rejects empty, zero, negative and malformed amounts with a readable error
+  ✔ tells a visitor without a wallet what to do instead of a generic error
+  ✔ shows proceeds with the deployment quote unit (cdUSD on chain 97)
+  ✔ keeps epoch-history tx links on one line on mobile
+Observer vs owner view
+  ✔ observer view never shows plaintext, not even your own decrypted orders
+  ✔ owner view shows plaintext only on your own decrypted rows
+  ✔ summary says what is visible and what is hidden
+45 passing
 ```
 
 ### What the mock cannot tell you (honest limits)
@@ -212,21 +228,18 @@ of: `underlying()`, `rate()`, `decimals()`, `confidentialTransfer(address,bytes3
 `inferredTotalSupply()`, `maxTotalSupply()`, `setOperator(address,uint48)`, `isOperator(address,address)`,
 `confidentialBalanceOf(address)` (selectors taken from our compiled OpenZeppelin 0.5.3 wrapper).
 
-**Unknowns, not filled in:**
+**Still unknown (as of 2026-12-22):**
 
 - Whether cUSDCMock's _semantics_ match OpenZeppelin `ERC7984ERC20Wrapper` 0.5.3 (for example that `unwrap`
-  returns the request id Darkstop stores). Its source is not verified anywhere we could read (BscScan refused
-  automated fetches). Selector presence is not proof.
+  returns the request id Darkstop stores). Selector presence is not proof.
 - It is an upgradeable proxy owned by the Zama testnet DAO, so its behaviour can change under us.
-- **There is no PancakeSwap V2 WBNB/USDCMock pool**, so Darkstop's sell leg has nowhere to swap. Whether USDCMock
-  can be minted by anyone (to seed a pool) is unknown.
 - There is no registry wrapper for WBNB on BSC testnet, so cBase must be our `ConfidentialTokenWrapper`.
-- No testnet stablecoin with a funded WBNB pool was identified from official docs.
 
-**Plan:** cBase = our `ConfidentialTokenWrapper` over WBNB. cQuote = our wrapper too, over whichever quote token
-has (or gets) a funded PancakeSwap V2 WBNB pool. Use cUSDCMock only if a WBNB/USDCMock pool exists and its unwrap
-semantics are confirmed with one tiny local-fork or testnet dry run. `scripts/deploy-bsc-testnet.ts` refuses to
-deploy until the pair exists with liquidity.
+**Resolved:** the live deployment does not depend on cUSDCMock. cBase is our `ConfidentialTokenWrapper` over WBNB
+and cQuote is our wrapper over our own 6-decimal test token `dUSD`, with our own funded PancakeSwap V2 dUSD/WBNB
+pool (see "Live on BSC testnet"). On 2026-12-22 the factory also returns a WBNB/USDCMock pair
+(`0x728eA9E857F4504daBfF9d97c0b831D9635CB43D`, non-zero reserves); it is not used. `scripts/deploy-bsc-testnet.ts`
+still refuses to deploy until the chosen pair exists with liquidity.
 
 ## Live on BSC testnet (chain 97)
 
@@ -264,6 +277,26 @@ Notes from the run:
 - **Real gas** is in the table above: ~0.90M per `placeOrder`, 1.44M for a 2-order `processOrders` page,
   1.13M for `settleEpoch`. HCU-limited page sizes at larger books are still to be re-measured on testnet.
 
+### Verified source
+
+Darkstop, cWBNB and cdUSD are **exact matches** (creation and runtime bytecode, metadata hash included) on
+Sourcify, from the same solc 0.8.27 standard-JSON input as `artifacts/build-info` (optimizer 200 runs, `cancun`):
+
+- Darkstop: https://repo.sourcify.dev/97/0x70e2c676d056ad2d7d82108ab4c012db6d8157a5
+- cWBNB: https://repo.sourcify.dev/97/0x89a82f12fcf3d1c688ed18fe383e418909369bea
+- cdUSD: https://repo.sourcify.dev/97/0x62c8d789ebe20a4febc39d7d48c7397280d5e2f3
+
+`dUSD` (`0x52D1…03B7`) is a plain test token whose source is not in this repo, so it is not verified.
+
+## CI and deploys
+
+- `.github/workflows/ci.yml` runs on every push and PR: `hardhat build`, `npm run lint` (TypeScript for the node
+  code and the frontend, ESLint strict, Prettier), `npm test` (all 45 tests), and `npm run frontend:build`.
+- `.github/workflows/deploy.yml` runs after CI passes on `main`: it builds the site with the public
+  `deploy/deployment.bsc-testnet.json`, publishes it to Cloudflare Pages (project `darkstop`) and checks the live
+  site serves it. Secrets: `CLOUDFLARE_API_TOKEN` (Pages: Edit only) and `CLOUDFLARE_ACCOUNT_ID`. It can also be run
+  by hand (workflow_dispatch).
+
 ## Keeper bot (`keeper/`)
 
 - `keeper/src/keeper.ts`: `DarkstopKeeper.runEpoch()` reads the on-chain phase and resumes from it. It runs
@@ -290,7 +323,11 @@ Static Vite app, no framework. `npm run frontend:build` → `frontend/dist`.
 - **Wallet:** injected browser wallet, or (local node only) one of Hardhat's public dev accounts.
 - **Shield:** approve + `wrap` WBNB → cWBNB, then `setOperator(Darkstop)`. A local-only faucet mints mock WBNB.
 - **Place:** size, trigger and kind encrypted in one input bound to (Darkstop, user), then `placeOrder`.
-- **My orders:** `OrderPlaced` logs for you, filtered to open orders; **Decrypt** user-decrypts remaining size,
+- **What the chain sees (Observer / Owner view):** wallet-free, reads the whole open book from public storage
+  (`activeOrderCount`, `activeOrderIdAt`, `getOrder`) and shows each order as a chain watcher sees it: owner and
+  three ciphertext handles. Owner view swaps in plaintext only on your own orders, only after you decrypted them in
+  this tab. The rule is a pure function (`observerRows` in `frontend/src/helpers.ts`) with tests.
+- **My orders:** your open orders from the same on-chain active-order list; **Decrypt** user-decrypts remaining size,
   trigger and kind with a short-lived permit; **Cancel** (between epochs) returns the encrypted remainder.
 - **Claim:** decrypt claimable proceeds, then `claim()` to your confidential cUSDT balance.
 - **FHE backend:** on chain 31337 it uses `@fhevm/sdk` 0.14's cleartext client, the same library and stack the
@@ -301,15 +338,18 @@ Static Vite app, no framework. `npm run frontend:build` → `frontend/dist`.
 - **Verified locally:** `test/Frontend.test.ts` (in-process chain: shield, place, own-only decrypt, keeper epoch,
   claim, cancel), `npm run e2e:local` against a running node, and `scripts/ui-smoke.mjs` driving the built page in
   headless Chromium (connect, faucet, shield, place a take-profit, decrypt it, cancel, decrypt claimable: no page
-  errors). Screenshot: `docs/frontend-local.png`. The BSC testnet path (`web()` relayer, real wallet) is built
-  but not exercised.
+  errors). Screenshot: `docs/frontend-local.png`. Against the live BSC testnet deployment (2026-12-22, headless
+  Chromium at 390 px and 1280 px): epoch status, history and the observer view load with no console errors, and a
+  mock wallet on another chain is switched to chain 97 after `wallet_addEthereumChain`. Placing an order through
+  the browser relayer (`web()`) with a real wallet is not covered by an automated test.
 
 ## Testnet checklist (how the run above was done)
 
 1. **Deployer wallet with test BNB** on BSC testnet (chain 97): `BSC_TESTNET_RPC_URL` and
    `BSC_TESTNET_PRIVATE_KEY` in the environment (Hardhat config variables). Never commit them (`.env` is ignored).
 2. **Zama host contracts.** Nothing to configure: `ZamaBscConfig` already points to the addresses above.
-3. **A quote token with a funded PancakeSwap V2 WBNB pool** (see unknowns above). Blocking.
+3. **A quote token with a funded PancakeSwap V2 WBNB pool.** Done for the live run with our own `dUSD` and the
+   dUSD/WBNB pair `0xf4AdeDcCc64b41C2FB867033286F103816819768` (see above).
 4. **Deploy:** `DARKSTOP_KEEPER=… DARKSTOP_QUOTE_UNDERLYING=… npm run deploy:bscTestnet` runs a read-only
    preflight (chain id 97, router ↔ factory, feed description/decimals/freshness, pair + reserves, cQuote
    underlying). Only with `DARKSTOP_CONFIRM_DEPLOY=yes` does it deploy the wrapper(s) and Darkstop with
@@ -318,7 +358,8 @@ Static Vite app, no framework. `npm run frontend:build` → `frontend/dist`.
 5. **Keeper:** `npm run keeper:start` with the env above.
 6. **Re-measure HCU page sizes and real gas** on testnet (the jitter adds one `randEuint32` + one `add` at
    `startEpoch` and makes the final gate an encrypted-encrypted `ge`; locally `processOrders(22)` still fits).
-7. **Frontend:** write a `deployment.json` with `chainId: 97` and the deployed addresses into `frontend/public/`.
+7. **Frontend:** the public addresses live in `deploy/deployment.bsc-testnet.json`; CI copies it to
+   `frontend/public/deployment.json` and publishes the site (see "CI and deploys").
 8. **Before mainnet:** an external audit, plus the remaining roadmap items in `THREAT_MODEL.md`.
 
 ## Static analysis
