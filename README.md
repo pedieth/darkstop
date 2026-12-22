@@ -7,7 +7,7 @@ take-profit) of every order encrypted with the Zama Protocol (FHEVM), and execut
 per-order result is ever decrypted.
 
 > Status: **prototype, running on BSC testnet.** 34/34 tests pass on the FHEVM mock stack (Hardhat 3), and one full
-> epoch (2 encrypted orders → process → settle → distribute → withdraw) ran on BSC testnet (chain 97) on
+> epoch (4 encrypted orders → process → settle → distribute → withdraw) ran on BSC testnet (chain 97) on
 > 2026-12-17 through the real Zama testnet relayer. It has not been audited. See "Live on BSC testnet" below.
 
 - **Live app (BSC testnet):** https://darkstop.pages.dev
@@ -61,19 +61,19 @@ that the full public transcript is identical whether or not a lone order's stop 
  user    cancelOrder(id)         encrypted remainder back (between epochs)
 ```
 
-| File                                     | What                                                                                                        |
-| ---------------------------------------- | ----------------------------------------------------------------------------------------------------------- |
-| `contracts/Darkstop.sol`                 | The engine. Inherits `ZamaBscConfig` (BSC mainnet 56, BSC testnet 97, local 31337).                         |
-| `contracts/ConfidentialTokenWrapper.sol` | A plain OpenZeppelin `ERC7984ERC20Wrapper` (WBNB→cWBNB, USDT→cUSDT).                                        |
-| `contracts/interfaces/`                  | Chainlink `AggregatorV3` and the PancakeSwap V2 router subset.                                              |
-| `contracts/mocks/`                       | Local-only ERC-20, price feed, fixed-price router, plus `NaiveRevealingStop` (the anti-pattern, test-only). |
-| `test/`                                  | node:test + viem on the `@fhevm/hardhat-plugin-v3` mock stack.                                              |
-| `keeper/`                                | Keeper bot (TypeScript, viem + `@zama-fhe/sdk` relayer). Pages 16 / 4, waits for public decryption.         |
-| `frontend/`                              | Static Vite app: shield, place encrypted SL/TP, decrypt own order, cancel, claim.                           |
-| `scripts/`                               | `deploy-bsc-testnet.ts` (run 2026-12-17, see "Live on BSC testnet" below), `frontend-e2e.ts` (local node), `local-deployment.ts`, `ui-smoke.mjs`.   |
-| `THREAT_MODEL.md`                        | What is encrypted, who decrypts, what leaks, mitigations.                                                   |
-| `docs/slither.txt`                       | Static-analysis output and triage.                                                                          |
-| `ignition/modules/DarkstopLocal.ts`      | One-shot local deployment of mocks + Darkstop.                                                              |
+| File                                     | What                                                                                                                                              |
+| ---------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `contracts/Darkstop.sol`                 | The engine. Inherits `ZamaBscConfig` (BSC mainnet 56, BSC testnet 97, local 31337).                                                               |
+| `contracts/ConfidentialTokenWrapper.sol` | A plain OpenZeppelin `ERC7984ERC20Wrapper` (WBNB→cWBNB, USDT→cUSDT).                                                                              |
+| `contracts/interfaces/`                  | Chainlink `AggregatorV3` and the PancakeSwap V2 router subset.                                                                                    |
+| `contracts/mocks/`                       | Local-only ERC-20, price feed, fixed-price router, plus `NaiveRevealingStop` (the anti-pattern, test-only).                                       |
+| `test/`                                  | node:test + viem on the `@fhevm/hardhat-plugin-v3` mock stack.                                                                                    |
+| `keeper/`                                | Keeper bot (TypeScript, viem + `@zama-fhe/sdk` relayer). Pages 16 / 4, waits for public decryption.                                               |
+| `frontend/`                              | Static Vite app: shield, place encrypted SL/TP, decrypt own order, cancel, claim.                                                                 |
+| `scripts/`                               | `deploy-bsc-testnet.ts` (run 2026-12-17, see "Live on BSC testnet" below), `frontend-e2e.ts` (local node), `local-deployment.ts`, `ui-smoke.mjs`. |
+| `THREAT_MODEL.md`                        | What is encrypted, who decrypts, what leaks, mitigations.                                                                                         |
+| `docs/slither.txt`                       | Static-analysis output and triage.                                                                                                                |
+| `ignition/modules/DarkstopLocal.ts`      | One-shot local deployment of mocks + Darkstop.                                                                                                    |
 
 Design choices worth noting:
 
@@ -241,12 +241,14 @@ status 1 (checked read-only against `https://bsc-testnet-dataseed.bnbchain.org`)
 | dUSD                          | [`0x52D1532af1AA6b67F9D1e81d50A91c2766AB03B7`](https://testnet.bscscan.com/address/0x52D1532af1AA6b67F9D1e81d50A91c2766AB03B7) | test quote token (6 decimals)                                  |
 | PancakeSwap V2 pair dUSD/WBNB | [`0xf4AdeDcCc64b41C2FB867033286F103816819768`](https://testnet.bscscan.com/address/0xf4AdeDcCc64b41C2FB867033286F103816819768) | token0 dUSD, token1 WBNB `0xae13…a7cd`                         |
 
-One full epoch:
+Epoch #1 (orders 1 and 2 only) stayed below k and rolled over, revealing only an aggregate of 0
+([`0x35319e15…d4feac`](https://testnet.bscscan.com/tx/0x35319e1567d181637e26f34632740e2ec9a63fd592fbc210625966aba2d4feac)). Orders 3
+and 4 were then added, and epoch #2 ran in full over all 4 orders:
 
 | Step                                                 | Transaction                                                                                                              | Block     | Gas used  |
 | ---------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------ | --------- | --------- |
-| 1. Place order 1 (encrypted size, trigger, kind)     | [`0x14e41f9d…859672`](https://testnet.bscscan.com/tx/0x14e41f9d00038b320bbcab0a57e9deb117887b7d97a7cf7c1ba11baebe859672) | 149037669 | 903,042   |
-| 2. Place order 2                                     | [`0xc5761e4a…bad20d`](https://testnet.bscscan.com/tx/0xc5761e4a437c299db537c5cf13a43ca0e5c02b9dd255de20c4a4fa14afbad20d) | 149037713 | 903,030   |
+| 1. Place order 3 (encrypted size, trigger, kind)     | [`0x14e41f9d…859672`](https://testnet.bscscan.com/tx/0x14e41f9d00038b320bbcab0a57e9deb117887b7d97a7cf7c1ba11baebe859672) | 149037669 | 903,042   |
+| 2. Place order 4                                     | [`0xc5761e4a…bad20d`](https://testnet.bscscan.com/tx/0xc5761e4a437c299db537c5cf13a43ca0e5c02b9dd255de20c4a4fa14afbad20d) | 149037713 | 903,030   |
 | 3. `startEpoch`                                      | [`0xa9b8c82e…4cff6d`](https://testnet.bscscan.com/tx/0xa9b8c82e6e0ab1f8eebcbd674dd0ad94695b9695109d04eea6684807284cff6d) | 149037723 | 228,610   |
 | 4. `processOrders`                                   | [`0x98d0cb0a…c9f809`](https://testnet.bscscan.com/tx/0x98d0cb0a5fe62afa3fc3a515a850575f61304ee98447a5917180ba2940c9f809) | 149037733 | 1,441,702 |
 | 5. `settleEpoch` (public decryption via relayer/KMS) | [`0x284b5fa5…22d0a6`](https://testnet.bscscan.com/tx/0x284b5fa540ed8ea58cc5d4d81e3e4406a7e3b525995e4a1a32fa7ea70922d0a6) | 149037758 | 1,126,833 |

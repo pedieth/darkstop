@@ -18,12 +18,21 @@ void describe('Docs guard', () => {
     checkDoc('README.md', readme);
     checkDoc('THREAT_MODEL.md', threat);
     assert.ok(readme.includes('https://darkstop.pages.dev'), 'README links the live app');
-    assert.ok(readme.includes('0x284b5fa540ed8ea58cc5d4d81e3e4406a7e3b525995e4a1a32fa7ea70922d0a6'), 'README links the settleEpoch proof tx');
+    assert.ok(
+      readme.includes('0x284b5fa540ed8ea58cc5d4d81e3e4406a7e3b525995e4a1a32fa7ea70922d0a6'),
+      'README links the settleEpoch proof tx',
+    );
     assert.ok(readme.includes('chain 97'), 'README names BSC testnet chain 97');
     assert.ok(threat.includes('BSC testnet (chain 97'), 'threat model states the testnet run');
     assert.ok(threat.includes('never run on mainnet'), 'threat model keeps the mainnet boundary');
-    assert.throws(() => { checkDoc('empty.md', '  \n'); }, /is empty/);
-    assert.throws(() => { checkDoc('stale.md', 'It has not run on a live network.'); }, /stale claim/);
-    assert.throws(() => { checkDoc('bad-link.md', '[x](https://[invalid])'); }, /Invalid URL/);
+    assert.throws(() => {
+      checkDoc('empty.md', '  \n');
+    }, /is empty/);
+    assert.throws(() => {
+      checkDoc('stale.md', 'It has not run on a live network.');
+    }, /stale claim/);
+    assert.throws(() => {
+      checkDoc('bad-link.md', '[x](https://[invalid])');
+    }, /Invalid URL/);
   });
 });
