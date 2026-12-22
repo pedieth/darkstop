@@ -18,4 +18,7 @@ jobs:
           node-version: 22
           cache: npm
       - run: npm ci
+      - run: npx hardhat build
+      - run: npm run lint
       - run: npm test
+      - run: npm run frontend:build

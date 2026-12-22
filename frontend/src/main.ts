@@ -4,7 +4,6 @@ import {
   custom,
   formatUnits,
   http,
-  parseUnits,
   type Chain,
   type EIP1193Provider,
   fallback,
@@ -16,6 +15,7 @@ import { bscTestnet, hardhat } from 'viem/chains';
 
 import { createDarkstopClient, type DarkstopClient, type Deployment } from './client.js';
 import { makeSdk } from './sdk.js';
+import { ensureChain, NO_WALLET_MESSAGE, parseAmount, quoteSymbol, type ChainWallet } from './helpers.js';
 
 // eslint-disable-next-line @typescript-eslint/no-unnecessary-type-parameters -- typed DOM lookup helper
 const $ = <T extends HTMLElement = HTMLElement>(id: string) => document.getElementById(id) as T;
@@ -55,47 +55,9 @@ async function busy<T>(btn: HTMLButtonElement, f: () => Promise<T>) {
 
 let watchingWallet = false;
 
-/** Switch the wallet to the deployment's chain, adding BSC testnet first if the wallet does not know it. */
-async function ensureChain(eth: EIP1193Provider) {
-  const hexId = `0x${dep.chainId.toString(16)}`;
-  try {
-    await eth.request({ method: 'wallet_switchEthereumChain', params: [{ chainId: hexId }] });
-  } catch (e) {
-    const code = (e as { code?: number; data?: { originalError?: { code?: number } } }).code;
-    const inner = (e as { data?: { originalError?: { code?: number } } }).data?.originalError?.code;
-    if ((code === 4902 || inner === 4902) && dep.chainId === 97) {
-      await eth.request({
-        method: 'wallet_addEthereumChain',
-        params: [
-          {
-            chainId: hexId,
-            chainName: 'BNB Smart Chain Testnet',
-            nativeCurrency: { name: 'tBNB', symbol: 'tBNB', decimals: 18 },
-            rpcUrls: ['https://bsc-testnet-dataseed.bnbchain.org', 'https://bsc-testnet-rpc.publicnode.com'],
-            blockExplorerUrls: ['https://testnet.bscscan.com'],
-          },
-        ],
-      });
-    } else if (code === 4001)
-      throw new Error(`network switch rejected; Darkstop runs on chain ${String(dep.chainId)}`, { cause: e });
-  }
-  const now = Number(await eth.request({ method: 'eth_chainId' }));
-  if (now !== dep.chainId)
-    throw new Error(`wallet is on chain ${String(now)}; switch it to chain ${String(dep.chainId)} and connect again`);
-}
-
 /** Parse a positive decimal amount from an input, with a readable error instead of a viem one. */
-function amount(id: string, decimals: number, what: string) {
-  const v = $<HTMLInputElement>(id).value.trim();
-  let n = 0n;
-  try {
-    n = parseUnits(v, decimals);
-  } catch {
-    /* falls through to the error below */
-  }
-  if (!/^\d*\.?\d+$|^\d+\.$/.test(v) || n <= 0n) throw new Error(`enter a positive ${what}`);
-  return n;
-}
+const amount = (id: string, decimals: number, what: string) =>
+  parseAmount($<HTMLInputElement>(id).value, decimals, what);
 
 async function connect(walletClient: Parameters<typeof createDarkstopClient>[0]['walletClient']) {
   const publicClient = createPublicClient({ chain, transport: rpc() });
@@ -222,8 +184,8 @@ async function main() {
             throw new Error('unsupported chain');
           })();
   log(`deployment loaded: Darkstop ${dep.darkstop} on chain ${String(dep.chainId)}`);
+  QSYM = quoteSymbol(dep.chainId);
   if (dep.chainId === 97) {
-    QSYM = 'cdUSD';
     $('start').hidden = false;
     $('net-pill').textContent = 'Live on BSC testnet';
   } else $('net-pill').textContent = 'Local dev chain';
@@ -268,12 +230,9 @@ async function main() {
   $<HTMLButtonElement>('btn-injected').onclick = () =>
     void busy($<HTMLButtonElement>('btn-injected'), async () => {
       const eth = (window as unknown as { ethereum?: EIP1193Provider }).ethereum;
-      if (!eth)
-        throw new Error(
-          'no browser wallet found. Install MetaMask or another EVM wallet; the demo order above needs no wallet.',
-        );
+      if (!eth) throw new Error(NO_WALLET_MESSAGE);
       const [addr] = await eth.request({ method: 'eth_requestAccounts' });
-      await ensureChain(eth);
+      await ensureChain(eth as unknown as ChainWallet, dep.chainId);
       await connect(createWalletClient({ chain, transport: custom(eth), account: addr }));
       // Switching network or account in the wallet invalidates the client; start clean.
       if (!watchingWallet) {

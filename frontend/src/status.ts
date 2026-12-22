@@ -4,6 +4,7 @@
  */
 import { formatUnits, parseAbi, type Address, type PublicClient } from 'viem';
 import type { Deployment } from './client.js';
+import { fmtToken } from './helpers.js';
 
 type Dep = Deployment & { oracle?: Address; router?: Address };
 
@@ -64,7 +65,6 @@ export function renderContracts(tbody: HTMLElement, d: Dep, quoteSym: string) {
 }
 
 const fmtUsd = (v: bigint) => `$${Number(formatUnits(v, 8)).toFixed(2)}`;
-const fmt6 = (v: bigint) => Number(formatUnits(v, 6)).toString();
 
 export async function refreshEpoch(tbody: HTMLElement, client: PublicClient, d: Dep, quoteSym = 'cUSDT') {
   const read = <T>(functionName: string) =>
@@ -92,7 +92,7 @@ export async function refreshEpoch(tbody: HTMLElement, client: PublicClient, d: 
   if (start > 0n) row(tbody, 'Last epoch started', new Date(Number(start) * 1000).toLocaleString());
   if (price > 0n) row(tbody, 'Last epoch price', fmtUsd(price));
   if (phase !== 0) row(tbody, 'Orders in this epoch', String(size));
-  row(tbody, 'Last revealed aggregate sold', `${fmt6(exec)} cWBNB`);
-  row(tbody, 'Last epoch proceeds', `${fmt6(proceeds)} ${quoteSym}`);
+  row(tbody, 'Last revealed aggregate sold', fmtToken(exec, 'cWBNB'));
+  row(tbody, 'Last epoch proceeds', fmtToken(proceeds, quoteSym));
   row(tbody, 'Updated', new Date().toLocaleTimeString());
 }
