@@ -66,7 +66,7 @@ export function renderContracts(tbody: HTMLElement, d: Dep, quoteSym: string) {
 const fmtUsd = (v: bigint) => `$${Number(formatUnits(v, 8)).toFixed(2)}`;
 const fmt6 = (v: bigint) => Number(formatUnits(v, 6)).toString();
 
-export async function refreshEpoch(tbody: HTMLElement, client: PublicClient, d: Dep) {
+export async function refreshEpoch(tbody: HTMLElement, client: PublicClient, d: Dep, quoteSym = 'cUSDT') {
   const read = <T>(functionName: string) =>
     client.readContract({ address: d.darkstop, abi: statusAbi, functionName: functionName as never }) as Promise<T>;
   const [phase, id, price, start, size, exec, proceeds] = await Promise.all([
@@ -93,6 +93,6 @@ export async function refreshEpoch(tbody: HTMLElement, client: PublicClient, d: 
   if (price > 0n) row(tbody, 'Last epoch price', fmtUsd(price));
   if (phase !== 0) row(tbody, 'Orders in this epoch', String(size));
   row(tbody, 'Last revealed aggregate sold', `${fmt6(exec)} cWBNB`);
-  row(tbody, 'Last epoch proceeds', fmt6(proceeds));
+  row(tbody, 'Last epoch proceeds', `${fmt6(proceeds)} ${quoteSym}`);
   row(tbody, 'Updated', new Date().toLocaleTimeString());
 }
