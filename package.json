@@ -5,10 +5,10 @@
   "private": true,
   "license": "BSD-3-Clause-Clear",
   "type": "module",
-  "homepage": "https://github.com/zama-ai/fhevm-hardhat-template",
+  "homepage": "https://darkstop.pages.dev",
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/zama-ai/fhevm-hardhat-template.git"
+    "url": "git+https://github.com/pedieth/darkstop.git"
   },
   "keywords": [
     "fhevm",
