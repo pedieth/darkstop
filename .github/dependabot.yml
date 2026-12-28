@@ -6,10 +6,22 @@ updates:
     schedule:
       interval: weekly
     open-pull-requests-limit: 5
+    ignore:
+      # The project targets Node 22 (engines, CI); its type definitions must not describe a newer runtime.
+      - dependency-name: '@types/node'
+        update-types: [version-update:semver-major]
+      # TypeScript 7 (native compiler) failed lint/build here on 2026-12-28; revisit when typescript-eslint supports it.
+      - dependency-name: typescript
+        update-types: [version-update:semver-major]
     groups:
+      # The FHE SDKs need a matching viem (test/CiGuards.test.ts checks it), so they always move together.
+      # These change the live site's encryption runtime: verify on BSC testnet with a wallet before merging.
+      fhe-sdk-and-viem:
+        patterns: ['@zama-fhe/*', '@fhevm/*', 'viem']
       dev-tooling:
         dependency-type: development
         update-types: [minor, patch]
+        exclude-patterns: ['@zama-fhe/*', '@fhevm/*', 'viem']
   - package-ecosystem: github-actions
     directory: /
     schedule:
