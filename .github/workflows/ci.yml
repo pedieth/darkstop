@@ -1,11 +1,19 @@
 name: CI
 
+# Runs on every PR (required to pass before merging into main) and on every push to main.
+# test: build, lint, all tests, frontend build. security: dependency audit + Slither gated on the reviewed baseline.
 on:
   push:
+    branches: [main]
   pull_request:
+  workflow_dispatch:
 
 permissions:
   contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 
 jobs:
   test:
@@ -22,3 +30,27 @@ jobs:
       - run: npm run lint
       - run: npm test
       - run: npm run frontend:build
+
+  security:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - name: Audit runtime dependencies (shipped in the site and contracts)
+        run: npm audit --omit=dev --audit-level=high
+      - name: Audit all dependencies (critical only; dev tooling)
+        run: npm audit --audit-level=critical
+      - run: npx hardhat build
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.12'
+      - run: pip install slither-analyzer==0.11.6
+      - name: Slither (fails on any finding not in docs/slither-baseline.json)
+        run: |
+          slither . --hardhat-ignore-compile --filter-paths "node_modules|mocks" --json slither.json || true
+          node --experimental-strip-types scripts/slither-gate.ts slither.json

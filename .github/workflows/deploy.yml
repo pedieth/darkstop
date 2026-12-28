@@ -48,11 +48,7 @@ jobs:
           apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
           accountId: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
           command: pages deploy frontend/dist --project-name=darkstop --branch=main --commit-hash=${{ github.event.workflow_run.head_sha || github.sha }}
-      - name: Smoke-check the live site
+      - name: Smoke-check the live site (page, every chunk, deployment, chain reads, relayer)
         run: |
           sleep 20
-          curl -fsS https://darkstop.pages.dev/ | grep -q '<title>'
-          curl -fsS https://darkstop.pages.dev/deployment.json | grep -q '"chainId": 97'
-          js=$(curl -fsS https://darkstop.pages.dev/ | grep -o '/assets/index-[^"]*\.js' | head -1)
-          test -n "$js"
-          curl -fsS -o /dev/null "https://darkstop.pages.dev$js"
+          node --experimental-strip-types scripts/live-smoke.ts https://darkstop.pages.dev/

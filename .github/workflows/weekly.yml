@@ -1,0 +1,69 @@
+name: Weekly health
+
+# Early warning, every Monday and on demand: the live site and its chain/relayer dependencies, fresh installs of
+# every dependency in its allowed range, known vulnerabilities, and dead links in the docs. A failure emails the
+# repo owner. GitHub pauses scheduled workflows after 60 days without repo activity; re-enable under Actions.
+on:
+  schedule:
+    - cron: '17 5 * * 1'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  live-site:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: node --experimental-strip-types scripts/live-smoke.ts https://darkstop.pages.dev/
+
+  fresh-dependencies:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 22
+      - name: Install the newest versions package.json allows (catches upstream breakage before a lockfile bump)
+        run: |
+          rm package-lock.json
+          npm install --no-audit --no-fund
+      - run: npx hardhat build
+      - run: npm run build:ts
+      - run: npm test
+      - run: npm run frontend:build
+
+  audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npm audit --omit=dev --audit-level=high
+      - run: npm audit --audit-level=critical
+
+  links:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v5
+      - uses: lycheeverse/lychee-action@v2
+        with:
+          fail: true
+          args: >-
+            --no-progress --max-retries 4 --retry-wait-time 5
+            --accept '100..=103,200..=299,403,429'
+            --exclude '^https://(x|twitter)\.com' --exclude-loopback
+            README.md THREAT_MODEL.md frontend/index.html
