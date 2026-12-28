@@ -50,7 +50,7 @@
     "frontend:build": "vite build --config frontend/vite.config.ts",
     "frontend:preview": "vite preview --config frontend/vite.config.ts --port 4173 --host 127.0.0.1",
     "deploy:bscTestnet": "hardhat run scripts/deploy-bsc-testnet.ts --network bscTestnet",
-    "test:frontend": "hardhat test test/FrontendHelpers.test.ts"
+    "test:frontend": "hardhat test test/FrontendHelpers.test.ts test/EpochHistory.test.ts"
   },
   "dependencies": {
     "@fhevm/solidity": "^0.14.9",

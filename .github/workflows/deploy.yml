@@ -25,10 +25,10 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 15
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v5
         with:
           ref: ${{ github.event.workflow_run.head_sha || github.sha }}
-      - uses: actions/setup-node@v4
+      - uses: actions/setup-node@v5
         with:
           node-version: 22
           cache: npm
@@ -43,7 +43,7 @@ jobs:
         run: |
           grep -q '"chainId": 97' frontend/dist/deployment.json
       - name: Publish to Cloudflare Pages
-        uses: cloudflare/wrangler-action@v3
+        uses: cloudflare/wrangler-action@v4
         with:
           apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
           accountId: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
@@ -53,3 +53,6 @@ jobs:
           sleep 20
           curl -fsS https://darkstop.pages.dev/ | grep -q '<title>'
           curl -fsS https://darkstop.pages.dev/deployment.json | grep -q '"chainId": 97'
+          js=$(curl -fsS https://darkstop.pages.dev/ | grep -o '/assets/index-[^"]*\.js' | head -1)
+          test -n "$js"
+          curl -fsS -o /dev/null "https://darkstop.pages.dev$js"

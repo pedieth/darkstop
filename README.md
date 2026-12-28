@@ -6,7 +6,7 @@ Stop-losses get hunted because they are visible. Darkstop keeps the **size, trig
 take-profit) of every order encrypted with the Zama Protocol (FHEVM), and executes them in batches so that no
 per-order result is ever decrypted.
 
-> Status: **prototype, running on BSC testnet.** 45/45 tests pass on the FHEVM mock stack (Hardhat 3), and one full
+> Status: **prototype, running on BSC testnet.** 49/49 tests pass on the FHEVM mock stack (Hardhat 3), and one full
 > epoch (4 encrypted orders → process → settle → distribute → withdraw) ran on BSC testnet (chain 97) on
 > 2026-12-17 through the real Zama testnet relayer. It has not been audited. See "Live on BSC testnet" below.
 
@@ -21,7 +21,7 @@ per-order result is ever decrypted.
    side). Flip to **Owner view** to see that only the owner, after decrypting, gets the numbers. Epoch history shows
    the one value each epoch reveals.
 2. Verify the settled epoch on BscScan: `settleEpoch` tx [0x284b5fa540ed8ea58cc5d4d81e3e4406a7e3b525995e4a1a32fa7ea70922d0a6](https://testnet.bscscan.com/tx/0x284b5fa540ed8ea58cc5d4d81e3e4406a7e3b525995e4a1a32fa7ea70922d0a6) (BSC testnet, chain 97).
-3. Run the proof locally: `npm install`, then `npx hardhat test` (45 tests, no keys). The leak transcript and sybil-jitter tests cover the privacy core; [THREAT_MODEL.md](THREAT_MODEL.md) states what still leaks.
+3. Run the proof locally: `npm install`, then `npx hardhat test` (49 tests, no keys). The leak transcript and sybil-jitter tests cover the privacy core; [THREAT_MODEL.md](THREAT_MODEL.md) states what still leaks.
 
 ## Why the obvious design leaks
 
@@ -97,7 +97,7 @@ Node ≥ 22.
 ```bash
 npm install
 npx hardhat build
-npx hardhat test                 # 45 tests (contracts, sybil jitter, keeper, frontend client + helpers, docs guard)
+npx hardhat test                 # 49 tests (contracts, sybil jitter, keeper, frontend client + helpers, epoch history, docs guard)
 npx hardhat test --coverage      # Darkstop.sol ~98% lines
 npm run deploy:local             # in-memory deployment of mocks + Darkstop
 npm run lint                     # eslint (strict type-checked) + prettier
@@ -181,7 +181,12 @@ Observer vs owner view
   ✔ observer view never shows plaintext, not even your own decrypted orders
   ✔ owner view shows plaintext only on your own decrypted rows
   ✔ summary says what is visible and what is hidden
-45 passing
+Epoch history
+  ✔ keeps "swap failed, refunded" when EpochRolledOver follows EpochExecuted in the same settlement
+  ✔ labels a plain rollover as below k and a good swap as sold, in any replay order
+  ✔ lists epochs without a start row, newest first and capped
+  ✔ binary-searches the first block where epochId reaches an id, in few reads
+49 passing
 ```
 
 ### What the mock cannot tell you (honest limits)
@@ -254,8 +259,10 @@ status 1 (checked read-only against `https://bsc-testnet-dataseed.bnbchain.org`)
 | dUSD                          | [`0x52D1532af1AA6b67F9D1e81d50A91c2766AB03B7`](https://testnet.bscscan.com/address/0x52D1532af1AA6b67F9D1e81d50A91c2766AB03B7) | test quote token (6 decimals)                                  |
 | PancakeSwap V2 pair dUSD/WBNB | [`0xf4AdeDcCc64b41C2FB867033286F103816819768`](https://testnet.bscscan.com/address/0xf4AdeDcCc64b41C2FB867033286F103816819768) | token0 dUSD, token1 WBNB `0xae13…a7cd`                         |
 
-Epoch #1 (orders 1 and 2 only) stayed below k and rolled over, revealing only an aggregate of 0
-([`0x35319e15…d4feac`](https://testnet.bscscan.com/tx/0x35319e1567d181637e26f34632740e2ec9a63fd592fbc210625966aba2d4feac)). Orders 3
+Epoch #1 (orders 1 and 2 only) cleared k and revealed an aggregate of 10000 (0.01 cWBNB), but its swap failed, so
+the contract re-wrapped everything, every order kept its full size, and the epoch rolled over (`EpochExecuted` with
+`swapOk = false`, then `EpochRolledOver`, in
+[`0x35319e15…d4feac`](https://testnet.bscscan.com/tx/0x35319e1567d181637e26f34632740e2ec9a63fd592fbc210625966aba2d4feac)). Orders 3
 and 4 were then added, and epoch #2 ran in full over all 4 orders:
 
 | Step                                                 | Transaction                                                                                                              | Block     | Gas used  |
@@ -292,7 +299,7 @@ solc 0.8.27 standard-JSON input as `artifacts/build-info` (optimizer 200 runs, `
 ## CI and deploys
 
 - `.github/workflows/ci.yml` runs on every push and PR: `hardhat build`, `npm run lint` (TypeScript for the node
-  code and the frontend, ESLint strict, Prettier), `npm test` (all 45 tests), and `npm run frontend:build`.
+  code and the frontend, ESLint strict, Prettier), `npm test` (all 49 tests), and `npm run frontend:build`.
 - `.github/workflows/deploy.yml` runs after CI passes on `main`: it builds the site with the public
   `deploy/deployment.bsc-testnet.json`, publishes it to Cloudflare Pages (project `darkstop`) and checks the live
   site serves it. Secrets: `CLOUDFLARE_API_TOKEN` (Pages: Edit only) and `CLOUDFLARE_ACCOUNT_ID`. It can also be run
