@@ -1,6 +1,9 @@
 # Slither 0.11.6 on Darkstop (dependencies + mocks filtered)
 # Command: npx hardhat build && slither . --hardhat-ignore-compile --filter-paths "node_modules|mocks"
 #
+# CI: .github/workflows/ci.yml (job security) runs Slither 0.11.6 and scripts/slither-gate.ts, which fails on any
+# finding not in docs/slither-baseline.json (keys: check|impact|file|function, no line numbers).
+#
 # Triage (no finding judged exploitable):
 # - reentrancy-no-eth / reentrancy-benign / reentrancy-balance / reentrancy-events:
 #     the "external calls" are the Zama FHE library (calls into the protocol's executor/ACL contracts) and the
