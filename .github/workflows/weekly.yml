@@ -66,4 +66,5 @@ jobs:
             --no-progress --max-retries 4 --retry-wait-time 5
             --accept '100..=103,200..=299,403,429'
             --exclude '^https://(x|twitter)\.com' --exclude-loopback
+            --root-dir ${{ github.workspace }}/frontend
             README.md THREAT_MODEL.md frontend/index.html
