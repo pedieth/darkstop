@@ -1,8 +1,11 @@
 /**
  * Public epoch history from Darkstop's own events, with explorer links. Public BSC RPCs refuse or cap eth_getLogs,
- * so this asks an RPC that allows 10k-block ranges and only scans the deployment window plus the most recent blocks.
+ * so this asks an RPC that allows 10k-block ranges and scans the deployment window plus the most recent blocks.
+ * Epochs that fall between those windows are located by binary-searching `epochId()` at past blocks (the same RPC
+ * serves historical reads), then only their own blocks are scanned.
  */
-import { createPublicClient, formatUnits, http, parseAbiItem, type Address, type Chain } from 'viem';
+import { createPublicClient, formatUnits, http, parseAbi, parseAbiItem, type Address, type Chain } from 'viem';
+import { findEpochStartBlock, foldEpochLog, missingEpochIds, type EpochRow } from './epochs.js';
 
 const LOGS_RPC: Record<number, string> = { 97: 'https://bsc-testnet-rpc.publicnode.com' };
 const EXPLORER: Record<number, string> = { 97: 'https://testnet.bscscan.com' };
@@ -14,8 +17,8 @@ const executed = parseAbiItem(
   'event EpochExecuted(uint64 indexed epochId, uint64 executed, uint64 sold, uint64 proceeds, bool swapOk)',
 );
 const rolled = parseAbiItem('event EpochRolledOver(uint64 indexed epochId)');
-
-type Row = { id: bigint; price?: bigint; size?: number; result?: string; tx?: string };
+const epochIdAbi = parseAbi(['function epochId() view returns (uint64)']);
+const MAX_LOCATE = 6; // older epochs outside the scan windows to locate per page load
 
 export async function renderHistory(
   tbody: HTMLElement,
@@ -40,43 +43,46 @@ export async function renderHistory(
   for (let a = fromBlock; a < fromBlock + SPAN * 3n; a += SPAN + 1n) push(a);
   for (let a = recentStart > fromBlock ? recentStart : fromBlock + SPAN * 3n; a <= tip; a += SPAN + 1n) push(a);
 
-  const rows = new Map<bigint, Row>();
-  const get = (id: bigint): Row => {
-    let r = rows.get(id);
-    if (!r) {
-      r = { id };
-      rows.set(id, r);
+  const rows = new Map<bigint, EpochRow>();
+  const scan = async (list: [bigint, bigint][]) => {
+    for (let i = 0; i < list.length; i += 4) {
+      await Promise.all(
+        list.slice(i, i + 4).map(async ([a, b]) => {
+          const logs = await c.getLogs({
+            address: darkstop,
+            events: [started, executed, rolled],
+            fromBlock: a,
+            toBlock: b,
+          });
+          for (const l of logs) foldEpochLog(rows, l);
+        }),
+      );
     }
-    return r;
   };
-  for (let i = 0; i < ranges.length; i += 4) {
-    await Promise.all(
-      ranges.slice(i, i + 4).map(async ([a, b]) => {
-        const logs = await c.getLogs({
-          address: darkstop,
-          events: [started, executed, rolled],
-          fromBlock: a,
-          toBlock: b,
-        });
-        for (const l of logs) {
-          const id = l.args.epochId;
-          if (id === undefined) continue;
-          const r = get(id);
-          if (l.eventName === 'EpochStarted') {
-            r.price = l.args.price;
-            r.size = l.args.size;
-            r.tx ??= l.transactionHash;
-          } else if (l.eventName === 'EpochExecuted') {
-            r.result = `sold ${formatUnits(l.args.sold ?? 0n, 6)} cWBNB${l.args.swapOk ? '' : ' (swap failed, refunded)'}`;
-            r.tx = l.transactionHash;
-          } else {
-            r.result = 'below k, rolled over';
-            r.tx = l.transactionHash;
-          }
-        }
-      }),
-    );
+  await scan(ranges);
+  draw(tbody, rows, chainId);
+
+  // Epochs that happened between the two windows: find each one's start block, then scan just after it.
+  const current = await c.readContract({ address: darkstop, abi: epochIdAbi, functionName: 'epochId' });
+  const missing = missingEpochIds(rows, current, MAX_LOCATE);
+  if (!missing.length) return;
+  const at = (blockNumber: bigint) =>
+    c.readContract({ address: darkstop, abi: epochIdAbi, functionName: 'epochId', blockNumber });
+  let hi = tip;
+  const extra: [bigint, bigint][] = [];
+  for (const id of missing) {
+    const start = await findEpochStartBlock(at, id, fromBlock, hi);
+    if (start === undefined) continue;
+    hi = start;
+    for (let a = start; a <= tip && a < start + SPAN * 3n; a += SPAN + 1n) {
+      extra.push([a, a + SPAN > tip ? tip : a + SPAN]);
+    }
   }
+  await scan(extra);
+  draw(tbody, rows, chainId);
+}
+
+function draw(tbody: HTMLElement, rows: Map<bigint, EpochRow>, chainId: number) {
   const list = [...rows.values()].sort((x, y) => (x.id < y.id ? 1 : -1));
   tbody.innerHTML = '';
   if (!list.length) {
