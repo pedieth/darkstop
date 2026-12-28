@@ -1,0 +1,23 @@
+{
+  "reentrancy-balance|High|contracts/Darkstop.sol|function:executeSwap": 1,
+  "reentrancy-benign|Low|contracts/Darkstop.sol|function:_requestReveal": 1,
+  "reentrancy-benign|Low|contracts/Darkstop.sol|function:placeOrder": 1,
+  "reentrancy-benign|Low|contracts/Darkstop.sol|function:settleEpoch": 1,
+  "reentrancy-benign|Low|contracts/Darkstop.sol|function:startEpoch": 2,
+  "reentrancy-no-eth|Medium|contracts/Darkstop.sol|function:placeOrder": 1,
+  "reentrancy-no-eth|Medium|contracts/Darkstop.sol|function:processOrders": 2,
+  "reentrancy-no-eth|Medium|contracts/Darkstop.sol|function:settleEpoch": 2,
+  "reentrancy-no-eth|Medium|contracts/Darkstop.sol|function:startEpoch": 1,
+  "timestamp|Low|contracts/Darkstop.sol|function:_readOracle": 1,
+  "timestamp|Low|contracts/Darkstop.sol|function:startEpoch": 1,
+  "unused-return|Medium|contracts/Darkstop.sol|function:_grant": 2,
+  "unused-return|Medium|contracts/Darkstop.sol|function:_readOracle": 1,
+  "unused-return|Medium|contracts/Darkstop.sol|function:_requestReveal": 1,
+  "unused-return|Medium|contracts/Darkstop.sol|function:cancelOrder": 2,
+  "unused-return|Medium|contracts/Darkstop.sol|function:claim": 1,
+  "unused-return|Medium|contracts/Darkstop.sol|function:executeSwap": 1,
+  "unused-return|Medium|contracts/Darkstop.sol|function:placeOrder": 3,
+  "unused-return|Medium|contracts/Darkstop.sol|function:processOrders": 3,
+  "unused-return|Medium|contracts/Darkstop.sol|function:settleEpoch": 2,
+  "unused-return|Medium|contracts/Darkstop.sol|function:startEpoch": 3
+}
