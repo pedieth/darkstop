@@ -6,7 +6,7 @@ Stop-losses get hunted because they are visible. Darkstop keeps the **size, trig
 take-profit) of every order encrypted with the Zama Protocol (FHEVM), and executes them in batches so that no
 per-order result is ever decrypted.
 
-> Status: **prototype, running on BSC testnet.** 49/49 tests pass on the FHEVM mock stack (Hardhat 3), and one full
+> Status: **prototype, running on BSC testnet.** 60/60 tests pass on the FHEVM mock stack (Hardhat 3), and one full
 > epoch (4 encrypted orders → process → settle → distribute → withdraw) ran on BSC testnet (chain 97) on
 > 2026-12-17 through the real Zama testnet relayer. It has not been audited. See "Live on BSC testnet" below.
 
@@ -21,7 +21,7 @@ per-order result is ever decrypted.
    side). Flip to **Owner view** to see that only the owner, after decrypting, gets the numbers. Epoch history shows
    the one value each epoch reveals.
 2. Verify the settled epoch on BscScan: `settleEpoch` tx [0x284b5fa540ed8ea58cc5d4d81e3e4406a7e3b525995e4a1a32fa7ea70922d0a6](https://testnet.bscscan.com/tx/0x284b5fa540ed8ea58cc5d4d81e3e4406a7e3b525995e4a1a32fa7ea70922d0a6) (BSC testnet, chain 97).
-3. Run the proof locally: `npm install`, then `npx hardhat test` (49 tests, no keys). The leak transcript and sybil-jitter tests cover the privacy core; [THREAT_MODEL.md](THREAT_MODEL.md) states what still leaks.
+3. Run the proof locally: `npm install`, then `npx hardhat test` (60 tests, no keys). The leak transcript and sybil-jitter tests cover the privacy core; [THREAT_MODEL.md](THREAT_MODEL.md) states what still leaks.
 
 ## Why the obvious design leaks
 
@@ -97,7 +97,7 @@ Node ≥ 22.
 ```bash
 npm install
 npx hardhat build
-npx hardhat test                 # 49 tests (contracts, sybil jitter, keeper, frontend client + helpers, epoch history, docs guard)
+npx hardhat test                 # 60 tests (contracts, sybil jitter, keeper, frontend client + helpers, epoch history, CI guards, docs guard)
 npx hardhat test --coverage      # Darkstop.sol ~98% lines
 npm run deploy:local             # in-memory deployment of mocks + Darkstop
 npm run lint                     # eslint (strict type-checked) + prettier
@@ -186,7 +186,22 @@ Epoch history
   ✔ labels a plain rollover as below k and a good swap as sold, in any replay order
   ✔ lists epochs without a start row, newest first and capped
   ✔ binary-searches the first block where epochId reaches an id, in few reads
-49 passing
+CI safety net
+  ✔ CI runs on every PR and on main, with build, lint, tests and frontend build
+  ✔ CI has a security job: dependency audit and the Slither baseline gate
+  ✔ every deploy and the weekly job smoke-test the live site; weekly also checks deps and links
+  ✔ no workflow pins an action to a Node 20 major
+Dependency compatibility
+  ✔ the installed FHE SDKs accept the pinned viem
+Slither gate
+  ✔ keys ignore line numbers and count repeats
+  ✔ passes the reviewed baseline and fails on a new finding or one more of a known kind
+  ✔ treats a crashed Slither run as a failure, not as zero findings
+  ✔ the committed baseline holds the 33 triaged findings and nothing High beyond executeSwap
+Live smoke helpers
+  ✔ finds every hashed chunk referenced from html and js, in any quote style
+  ✔ flags a site serving a different chain or contract than the committed deployment
+60 passing
 ```
 
 ### What the mock cannot tell you (honest limits)
@@ -298,12 +313,26 @@ solc 0.8.27 standard-JSON input as `artifacts/build-info` (optimizer 200 runs, `
 
 ## CI and deploys
 
-- `.github/workflows/ci.yml` runs on every push and PR: `hardhat build`, `npm run lint` (TypeScript for the node
-  code and the frontend, ESLint strict, Prettier), `npm test` (all 49 tests), and `npm run frontend:build`.
+- `.github/workflows/ci.yml` runs on every PR and every push to `main`, and `main` only merges when it is green:
+  - `test`: `hardhat build`, `npm run lint` (TypeScript for the node code and the frontend, ESLint strict,
+    Prettier), `npm test` (all 60 tests) and `npm run frontend:build`.
+  - `security`: `npm audit` (runtime dependencies at high, everything at critical) and
+    [Slither](https://github.com/crytic/slither) gated by `scripts/slither-gate.ts`: the 33 reviewed findings
+    (`docs/slither.txt`, keys in `docs/slither-baseline.json`) pass, any new one fails the build. The deployed
+    contracts are verified byte-for-byte, so they are not edited just to silence a detector.
+- `.github/workflows/codeql.yml`: GitHub CodeQL code scanning of the TypeScript and the workflows (PRs, `main`, weekly).
 - `.github/workflows/deploy.yml` runs after CI passes on `main`: it builds the site with the public
-  `deploy/deployment.bsc-testnet.json`, publishes it to Cloudflare Pages (project `darkstop`) and checks the live
-  site serves it. Secrets: `CLOUDFLARE_API_TOKEN` (Pages: Edit only) and `CLOUDFLARE_ACCOUNT_ID`. It can also be run
-  by hand (workflow_dispatch).
+  `deploy/deployment.bsc-testnet.json`, publishes it to Cloudflare Pages (project `darkstop`), then runs
+  `scripts/live-smoke.ts` against the live site. Secrets: `CLOUDFLARE_API_TOKEN` (Pages: Edit only) and
+  `CLOUDFLARE_ACCOUNT_ID`. It can also be run by hand (workflow_dispatch).
+- `.github/workflows/weekly.yml` (Mondays, and by hand): live smoke test, a fresh install of the newest dependency
+  versions `package.json` allows followed by the full build and tests, `npm audit`, and a
+  [lychee](https://github.com/lycheeverse/lychee) dead-link check of the docs and the page.
+- `.github/dependabot.yml`: weekly dependency and action update PRs, each of which has to pass CI.
+- `scripts/live-smoke.ts` (read-only, no keys): the page and every JS/CSS/WASM chunk it can load,
+  `deployment.json` equal to the committed deployment, code at every contract, the views the page reads on both
+  public RPCs, 10k-block `eth_getLogs` and historical `eth_call` on the history RPC, and the Zama testnet relayer.
+  Run it locally with `node --experimental-strip-types scripts/live-smoke.ts`.
 
 ## Keeper bot (`keeper/`)
 
