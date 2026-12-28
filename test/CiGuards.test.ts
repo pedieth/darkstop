@@ -49,8 +49,17 @@ void describe('CI safety net', () => {
     assert.ok(weekly.includes('rm package-lock.json'), 'weekly installs fresh dependency versions');
     assert.ok(weekly.includes('npm test'));
     assert.ok(weekly.includes('lycheeverse/lychee-action'));
+    // 2026-12-28: the first weekly run failed on frontend/index.html's root-relative /src/style.css (no root dir).
+    assert.ok(weekly.includes('--root-dir ${{ github.workspace }}/frontend'), 'lychee resolves /src/... links');
     assert.ok(codeql.includes('github/codeql-action/analyze@v4'));
     assert.ok(existsSync(new URL('../.github/dependabot.yml', import.meta.url)), 'dependabot config exists');
+    const dependabot = read('.github/dependabot.yml');
+    assert.match(
+      dependabot,
+      /fhe-sdk-and-viem:\n\s+patterns: \['@zama-fhe\/\*', '@fhevm\/\*', 'viem'\]/,
+      'FHE SDKs move with viem',
+    );
+    assert.match(dependabot, /dependency-name: '@types\/node'\n\s+update-types: \[version-update:semver-major\]/);
   });
 
   void it('no workflow pins an action to a Node 20 major', () => {
